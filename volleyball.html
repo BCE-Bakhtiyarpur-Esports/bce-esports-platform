@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="BCE Esports Volleyball — tournaments, teams, rosters, live standings, and results.">
+<meta name="theme-color" content="#0a0a0a">
+<title>Volleyball — BCE Esports</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23e10600'/%3E%3Ctext x='50%25' y='54%25' font-family='Arial Black' font-size='40' font-weight='900' fill='white' text-anchor='middle' dominant-baseline='middle'%3EB%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--vb:#f59e0b;--vb-bright:#fbbf24;--vb-glow:rgba(245,158,11,.28);--vb-dim:rgba(245,158,11,.1);--bg:#0a0a0d;--bg2:#121218;--card:#17171f;--border:rgba(255,255,255,.09);--border-bright:rgba(255,255,255,.16);--text:#fff;--text2:#a3a3ad;--text3:#6d6d78}
+body{font-family:'Rajdhani',sans-serif;background:var(--bg);color:var(--text);line-height:1.5;min-height:100vh;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+
+.nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(10,10,13,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 20px}
+.nav-inner{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;height:64px}
+.logo{display:flex;align-items:center;gap:10px}
+.logo-mark{width:36px;height:36px;border-radius:8px;background:linear-gradient(135deg,#e10600,#7a0400);display:flex;align-items:center;justify-content:center;font-family:'Orbitron',sans-serif;font-weight:900;font-size:18px;color:#fff}
+.logo-text{display:flex;flex-direction:column;line-height:1}
+.logo-main{font-family:'Orbitron',sans-serif;font-weight:900;font-size:14px;letter-spacing:1.5px}
+.logo-sub{font-family:'Orbitron',sans-serif;font-size:9px;font-weight:600;letter-spacing:2.5px;color:#e10600;margin-top:2px}
+.nav-links{display:flex;gap:6px;align-items:center}
+.nav-link{padding:8px 14px;font-family:'Orbitron',sans-serif;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--text2);border-radius:6px;transition:.25s}
+.nav-link:hover{color:#fff;background:rgba(255,255,255,.05)}
+.nav-link.active{color:var(--vb);background:var(--vb-dim)}
+.nav-toggle{display:none;padding:8px;color:#fff;background:transparent;border:none}
+.nav-toggle svg{width:24px;height:24px}
+
+.vb-hero{padding:110px 20px 60px;background:linear-gradient(135deg,rgba(245,158,11,.14) 0%,transparent 60%),var(--bg);border-bottom:1px solid var(--border);position:relative;overflow:hidden}
+.vb-hero::before{content:'🏐';position:absolute;right:5%;top:50%;transform:translateY(-50%) rotate(-15deg);font-size:280px;opacity:.05;pointer-events:none;line-height:1}
+.vb-hero::after{content:'';position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,transparent,var(--vb),transparent);opacity:.5}
+.vb-hero-inner{max-width:1200px;margin:0 auto;position:relative;z-index:2}
+.vb-breadcrumb{display:flex;gap:8px;font-size:13px;color:var(--text3);margin-bottom:20px;align-items:center;flex-wrap:wrap;letter-spacing:.5px}
+.vb-breadcrumb a{color:var(--text2);transition:.2s}
+.vb-breadcrumb a:hover{color:var(--vb)}
+.vb-breadcrumb .sep{opacity:.4}
+.vb-badge{display:inline-block;font-family:'Orbitron',sans-serif;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--vb);background:var(--vb-dim);border:1px solid rgba(245,158,11,.35);padding:7px 16px;border-radius:6px;margin-bottom:18px}
+.vb-title{font-family:'Orbitron',sans-serif;font-weight:900;font-size:clamp(36px,6vw,64px);letter-spacing:1.5px;line-height:1;text-transform:uppercase;margin-bottom:16px}
+.vb-title .accent{color:var(--vb);text-shadow:0 0 40px var(--vb-glow)}
+.vb-desc{font-size:16px;color:var(--text2);line-height:1.75;max-width:640px;margin-bottom:28px}
+.vb-stats{display:flex;gap:36px;flex-wrap:wrap}
+.vb-stat{display:flex;flex-direction:column;gap:4px}
+.vb-stat-v{font-family:'Orbitron',sans-serif;font-weight:900;font-size:26px;line-height:1;color:#fff}
+.vb-stat-v.accent{color:var(--vb)}
+.vb-stat-l{font-family:'Orbitron',sans-serif;font-size:9px;font-weight:600;letter-spacing:1.8px;text-transform:uppercase;color:var(--text3)}
+
+.section{padding:64px 20px}
+.section.alt{background:var(--bg2)}
+.container{max-width:1200px;margin:0 auto}
+.sec-head{margin-bottom:32px}
+.sec-label{display:inline-block;font-family:'Orbitron',sans-serif;font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--vb);margin-bottom:8px}
+.sec-title{font-family:'Orbitron',sans-serif;font-weight:900;font-size:clamp(22px,3vw,32px);letter-spacing:.5px;text-transform:uppercase;line-height:1.15}
+.sec-title .accent{color:var(--vb)}
+
+.vb-filters{background:var(--bg2);border-bottom:1px solid var(--border);padding:16px 20px}
+.vb-filters-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.vb-filter-tabs{display:flex;gap:6px;flex-wrap:wrap}
+.vb-filter-tab{padding:9px 16px;background:transparent;border:1px solid var(--border);color:var(--text2);font-family:'Orbitron',sans-serif;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;border-radius:6px;cursor:pointer;transition:.25s;display:inline-flex;align-items:center;gap:6px}
+.vb-filter-tab:hover{border-color:var(--border-bright);color:#fff}
+.vb-filter-tab.active{background:var(--vb-dim);border-color:var(--vb);color:var(--vb)}
+.vb-filter-tab .count{font-size:10px;padding:2px 6px;background:rgba(255,255,255,.06);border-radius:3px}
+.vb-filter-tab.active .count{background:rgba(245,158,11,.22)}
+.vb-search{position:relative;flex:1;min-width:220px}
+.vb-search svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:var(--text3);pointer-events:none}
+.vb-search input{width:100%;padding:10px 12px 10px 38px;background:var(--bg);border:1px solid var(--border);color:#fff;font-family:'Rajdhani',sans-serif;font-size:14px;border-radius:6px;transition:.25s}
+.vb-search input:focus{outline:none;border-color:var(--vb);box-shadow:0 0 12px var(--vb-glow)}
+
+.vb-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.vb-card{background:var(--card);border:1px solid var(--border);border-radius:14px;overflow:hidden;text-decoration:none;color:inherit;display:flex;flex-direction:column;transition:all .35s cubic-bezier(.4,0,.2,1);cursor:pointer}
+.vb-card:hover{border-color:var(--vb);transform:translateY(-6px);box-shadow:0 24px 48px rgba(0,0,0,.55),0 0 30px var(--vb-glow)}
+.vb-banner{position:relative;height:160px;background:linear-gradient(135deg,rgba(245,158,11,.32),rgba(0,0,0,.9));overflow:hidden}
+.vb-banner img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:.5s}
+.vb-card:hover .vb-banner img{transform:scale(1.08)}
+.vb-banner::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,transparent 40%,rgba(0,0,0,.75));pointer-events:none}
+.vb-status{position:absolute;top:12px;left:12px;z-index:2;font-family:'Orbitron',sans-serif;font-size:9px;font-weight:700;letter-spacing:1px;padding:5px 10px;border-radius:4px;text-transform:uppercase;color:#fff;backdrop-filter:blur(8px)}
+.vb-status.upcoming{background:rgba(59,130,246,.92)}
+.vb-status.live{background:rgba(34,197,94,.92);animation:pulse 1.8s infinite}
+.vb-status.completed{background:rgba(107,107,107,.92)}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(34,197,94,.55)}50%{box-shadow:0 0 0 8px rgba(34,197,94,0)}}
+.vb-body{padding:18px 20px 20px;display:flex;flex-direction:column;flex:1}
+.vb-name{font-family:'Orbitron',sans-serif;font-weight:700;font-size:15px;color:#fff;line-height:1.3;margin-bottom:10px;min-height:40px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.vb-date{font-size:12px;color:var(--text2);margin-bottom:14px;display:flex;align-items:center;gap:6px}
+.vb-mini-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding-top:14px;border-top:1px solid var(--border)}
+.vb-mini-stat{text-align:center}
+.vb-mini-v{font-family:'Orbitron',sans-serif;font-weight:900;font-size:13px;line-height:1;margin-bottom:4px;color:#fff}
+.vb-mini-v.accent{color:var(--vb)}
+.vb-mini-l{font-size:9px;letter-spacing:1px;text-transform:uppercase;color:var(--text3)}
+.vb-actions{margin-top:auto;padding-top:14px;display:flex;gap:8px;align-items:center;justify-content:space-between}
+.vb-register-cta{font-family:'Orbitron',sans-serif;font-size:10px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--vb);display:inline-flex;align-items:center;gap:4px}
+.vb-preview-btn{display:inline-flex;align-items:center;gap:4px;padding:7px 12px;background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.35);color:var(--vb);font-family:'Orbitron',sans-serif;font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;border-radius:5px;transition:.25s;cursor:pointer;user-select:none}
+.vb-preview-btn:hover{background:rgba(245,158,11,.22);border-color:var(--vb)}
+
+.team-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:22px;border-left:3px solid var(--vb);transition:.3s}
+.team-card:hover{border-color:var(--vb);box-shadow:0 12px 32px rgba(0,0,0,.4)}
+.team-head{margin-bottom:16px;display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.team-name{font-family:'Orbitron',sans-serif;font-weight:900;color:#fff;font-size:18px}
+.team-tag{font-family:'Orbitron',sans-serif;font-size:10px;color:var(--vb);background:var(--vb-dim);padding:4px 10px;border-radius:4px;margin-left:8px;font-weight:700}
+.team-meta{font-size:11px;color:var(--text3);margin-top:4px}
+.team-bid{font-family:'Orbitron',sans-serif;font-size:12px;color:var(--vb);font-weight:700;text-align:right}
+.team-bid .team-bid-l{display:block;font-size:9px;color:var(--text3);letter-spacing:1px;text-transform:uppercase;margin-bottom:2px;font-weight:600}
+
+.roster{display:flex;flex-direction:column;gap:8px}
+.roster-item{display:flex;justify-content:space-between;align-items:center;padding:10px 12px;background:rgba(0,0,0,.28);border:1px solid var(--border);border-radius:8px;font-size:13px;transition:.2s;gap:10px;cursor:pointer}
+.roster-item:hover{border-color:rgba(245,158,11,.4);background:rgba(245,158,11,.04);transform:translateX(3px)}
+
+.roster-avatar{width:44px;height:44px;border-radius:50%;overflow:hidden;background:linear-gradient(135deg,var(--vb),#7a3f00);display:flex;align-items:center;justify-content:center;font-family:'Orbitron',sans-serif;font-weight:900;font-size:15px;color:#fff;flex-shrink:0;border:2px solid var(--vb);box-shadow:0 0 12px rgba(245,158,11,.25)}
+.roster-avatar img{width:100%;height:100%;object-fit:cover;display:block}
+
+.roster-item .pinfo{min-width:0;flex:1}
+.roster-item .pname-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:2px}
+.roster-item .pname{color:#fff;font-weight:600;font-size:13px;line-height:1.2}
+.roster-item .pign{color:var(--text3);font-size:11px}
+.roster-item .pinfo-right{text-align:right;flex-shrink:0;margin-left:10px}
+.roster-item .ppos{color:#67e8f9;font-family:'Orbitron',sans-serif;font-size:9px;letter-spacing:.5px;text-transform:uppercase;margin-bottom:3px}
+.roster-item .pbid{color:var(--vb);font-family:'Orbitron',sans-serif;font-size:11px;font-weight:700}
+
+.level-badge{display:inline-block;font-family:'Orbitron',sans-serif;font-size:9px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;padding:2px 7px;border-radius:100px;white-space:nowrap;line-height:1.3}
+.level-badge.lvl-beginner{color:#4ade80;background:rgba(34,197,94,.15);border:1px solid rgba(34,197,94,.4)}
+.level-badge.lvl-intermediate{color:#fbbf24;background:rgba(245,158,11,.15);border:1px solid rgba(245,158,11,.4)}
+.level-badge.lvl-advanced{color:#22d3ee;background:rgba(34,211,238,.15);border:1px solid rgba(34,211,238,.4)}
+.level-badge.lvl-expert{color:#f472b6;background:rgba(244,114,182,.15);border:1px solid rgba(244,114,182,.4)}
+.level-badge.lvl-pro{color:#a78bfa;background:rgba(167,139,250,.15);border:1px solid rgba(167,139,250,.4)}
+
+.standings-wrap{background:var(--card);border:1px solid var(--border);border-radius:12px;overflow:hidden;overflow-x:auto}
+.standings-table{width:100%;border-collapse:collapse;min-width:600px}
+.standings-table thead{background:rgba(0,0,0,.3)}
+.standings-table th{font-family:'Orbitron',sans-serif;font-size:10px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--text3);padding:14px 12px;text-align:left;border-bottom:1px solid var(--border);white-space:nowrap}
+.standings-table th.num{text-align:center}
+.standings-table td{padding:14px 12px;border-bottom:1px solid var(--border);font-size:14px}
+.standings-table td.num{text-align:center;font-family:'Orbitron',sans-serif;font-weight:700;font-size:13px}
+.standings-table tr.rank-1{background:linear-gradient(90deg,rgba(255,215,0,.08),transparent)}
+.standings-table tr.rank-2{background:linear-gradient(90deg,rgba(192,192,192,.06),transparent)}
+.standings-table tr.rank-3{background:linear-gradient(90deg,rgba(205,127,50,.06),transparent)}
+.standings-table tr:last-child td{border-bottom:none}
+.standings-table tbody tr:hover{background:rgba(255,255,255,.02)}
+.rank-badge{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:6px;font-family:'Orbitron',sans-serif;font-weight:900;font-size:12px;background:var(--bg2);color:var(--text2)}
+.rank-1 .rank-badge{background:rgba(255,215,0,.15);color:#fbbf24}
+.rank-2 .rank-badge{background:rgba(192,192,192,.15);color:#d1d5db}
+.rank-3 .rank-badge{background:rgba(205,127,50,.15);color:#d97706}
+.team-cell{display:flex;align-items:center;gap:10px}
+.team-cell-logo{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--vb),#7a3f00);display:flex;align-items:center;justify-content:center;font-family:'Orbitron',sans-serif;font-weight:900;font-size:10px;color:#fff;flex-shrink:0}
+.team-cell-name{font-family:'Orbitron',sans-serif;font-weight:700;font-size:13px;color:#fff}
+
+.matches-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.match-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px 20px;transition:.3s}
+.match-card:hover{border-color:var(--vb);box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.match-card.live{border-color:rgba(34,197,94,.5);background:linear-gradient(135deg,rgba(34,197,94,.05),var(--card))}
+.match-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--border);flex-wrap:wrap;gap:8px}
+.match-round{font-family:'Orbitron',sans-serif;font-size:10px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--vb)}
+.match-time{font-size:11px;color:var(--text3);font-weight:600}
+.match-teams{display:flex;flex-direction:column;gap:8px}
+.match-team-row{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;background:rgba(0,0,0,.28);border:1px solid var(--border);border-radius:8px;transition:.25s}
+.match-team-row.winner{border-color:rgba(245,158,11,.4);background:linear-gradient(135deg,rgba(245,158,11,.08),rgba(0,0,0,.28))}
+.match-team-info{display:flex;align-items:center;gap:10px;min-width:0}
+.match-team-logo{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--vb),#7a3f00);display:flex;align-items:center;justify-content:center;font-family:'Orbitron',sans-serif;font-weight:900;font-size:11px;color:#fff;flex-shrink:0}
+.match-team-name{font-family:'Orbitron',sans-serif;font-weight:700;font-size:13px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.match-team-score{font-family:'Orbitron',sans-serif;font-weight:900;font-size:18px;color:var(--text3);min-width:32px;text-align:right}
+.match-team-row.winner .match-team-score{color:var(--vb);text-shadow:0 0 15px var(--vb-glow)}
+.match-sets{font-size:11px;color:var(--text3);text-align:center;padding:6px 0;font-family:'Orbitron',sans-serif;letter-spacing:.5px}
+
+.empty{grid-column:1/-1;text-align:center;padding:60px 20px;background:var(--card);border:1px dashed var(--border);border-radius:14px;color:var(--text2)}
+.empty-ico{font-size:48px;margin-bottom:16px;opacity:.5}
+.empty-title{font-family:'Orbitron',sans-serif;font-size:15px;font-weight:700;color:#fff;margin-bottom:8px;letter-spacing:.5px}
+.empty-desc{font-size:13px;max-width:460px;margin:0 auto;line-height:1.7}
+
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 26px;border-radius:8px;font-family:'Orbitron',sans-serif;font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;text-decoration:none;transition:.25s;border:1px solid var(--border-bright);cursor:pointer}
+.btn-primary{background:var(--vb);color:#fff;border-color:var(--vb)}
+.btn-primary:hover{background:#eab308;transform:translateY(-2px);box-shadow:0 8px 24px var(--vb-glow)}
+
+.footer{background:#050508;border-top:1px solid var(--border);padding:40px 20px 24px}
+.footer-grid{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:32px;margin-bottom:32px}
+.footer-brand .logo{margin-bottom:12px}
+.footer-tagline{color:var(--text3);font-size:13px;line-height:1.6}
+.footer-heading{font-family:'Orbitron',sans-serif;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#fff;margin-bottom:14px}
+.footer-links{display:flex;flex-direction:column;gap:8px}
+.footer-link{color:var(--text3);font-size:14px;transition:.2s}
+.footer-link:hover{color:var(--vb)}
+.footer-bottom{max-width:1200px;margin:0 auto;padding-top:20px;border-top:1px solid var(--border);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.footer-copy,.footer-note{font-size:12.5px;color:var(--text3)}
+
+/* ===== PLAYER MODAL ===== */
+.modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,.85);display:flex;align-items:center;justify-content:center;z-index:1000;padding:16px;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);animation:modalFadeIn .22s ease-out}
+@keyframes modalFadeIn{from{opacity:0}to{opacity:1}}
+.modal-box{background:#17171f;border:1px solid rgba(255,255,255,.14);border-radius:18px;max-width:520px;width:100%;max-height:92vh;overflow-y:auto;padding:28px 24px 24px;position:relative;box-shadow:0 24px 60px rgba(0,0,0,.6);animation:modalSlideUp .3s cubic-bezier(.4,0,.2,1)}
+@keyframes modalSlideUp{from{transform:translateY(24px);opacity:0}to{transform:translateY(0);opacity:1}}
+.modal-close{position:absolute;top:14px;right:14px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.08);color:#fff;font-size:15px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.2s;z-index:10}
+.modal-close:hover{background:rgba(255,255,255,.18);transform:rotate(90deg)}
+.modal-header{display:flex;gap:18px;align-items:center;margin-bottom:22px;padding-bottom:22px;border-bottom:1px solid rgba(255,255,255,.09)}
+.modal-photo{width:100px;height:100px;border-radius:50%;object-fit:cover;border:3px solid #f59e0b;flex-shrink:0;background:linear-gradient(135deg,#f59e0b,#7a3f00);display:flex;align-items:center;justify-content:center;font-family:'Orbitron',sans-serif;font-weight:900;font-size:36px;color:#fff;box-shadow:0 0 30px rgba(245,158,11,.35);overflow:hidden}
+.modal-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.modal-info{min-width:0;flex:1}
+.modal-name{font-family:'Orbitron',sans-serif;font-weight:900;font-size:22px;color:#fff;margin-bottom:8px;line-height:1.2;word-break:break-word}
+.modal-ign{color:#a3a3ad;font-size:14px;margin-bottom:6px}
+.modal-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:20px}
+.modal-grid>div{padding:11px 14px;background:rgba(0,0,0,.32);border-radius:9px;border:1px solid rgba(255,255,255,.07)}
+.modal-grid label{display:block;font-family:'Orbitron',sans-serif;font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#6d6d78;margin-bottom:5px}
+.modal-grid span{display:block;font-size:14px;color:#fff;font-weight:600;word-break:break-word}
+.modal-grid .accent{color:#f59e0b}
+.modal-suggestions{margin-top:6px;padding-top:20px;border-top:1px solid rgba(255,255,255,.09)}
+.modal-suggestions h3{font-family:'Orbitron',sans-serif;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:#f59e0b;margin-bottom:12px;display:flex;align-items:center;gap:8px}
+.modal-suggestions h3::before{content:'🎯'}
+.suggestion-item{display:flex;align-items:center;gap:10px;padding:9px 11px;background:rgba(0,0,0,.28);border:1px solid rgba(255,255,255,.07);border-radius:9px;margin-bottom:6px;font-size:13px;transition:.2s;cursor:pointer}
+.suggestion-item:hover{border-color:rgba(245,158,11,.35);background:rgba(245,158,11,.04)}
+.suggestion-photo{width:38px;height:38px;border-radius:50%;object-fit:cover;border:2px solid #f59e0b;flex-shrink:0;background:linear-gradient(135deg,#f59e0b,#7a3f00);display:flex;align-items:center;justify-content:center;font-family:'Orbitron',sans-serif;font-weight:900;font-size:13px;color:#fff;overflow:hidden}
+.suggestion-photo img{width:100%;height:100%;object-fit:cover}
+.suggestion-info{flex:1;min-width:0}
+.suggestion-name{color:#fff;font-weight:600;font-size:13px;line-height:1.2;margin-bottom:2px}
+.suggestion-meta{color:#6d6d78;font-size:11px}
+.suggestion-score{font-family:'Orbitron',sans-serif;font-size:9px;color:#f59e0b;font-weight:700;padding:3px 7px;background:rgba(245,158,11,.15);border-radius:100px;white-space:nowrap}
+
+/* Data freshness badge */
+.data-fresh{position:fixed;bottom:14px;right:14px;background:rgba(34,197,94,.15);border:1px solid rgba(34,197,94,.5);color:#4ade80;padding:7px 12px;border-radius:100px;font-family:'Orbitron',sans-serif;font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;z-index:90;display:none;pointer-events:none}
+.data-fresh.show{display:block}
+.data-fresh.stale{background:rgba(245,158,11,.15);border-color:rgba(245,158,11,.5);color:#fbbf24}
+
+@media(max-width:1024px){
+  .vb-grid{grid-template-columns:repeat(2,1fr)}
+  .matches-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:768px){
+  .nav-toggle{display:flex}
+  .nav-links{position:absolute;top:64px;left:0;right:0;background:var(--bg);border-bottom:1px solid var(--border);flex-direction:column;align-items:stretch;padding:12px;gap:4px;display:none}
+  .nav-links.open{display:flex}
+  .nav-link{padding:12px 16px}
+  .vb-hero{padding:90px 16px 40px}
+  .vb-hero::before{font-size:180px;right:-30px}
+  .section{padding:48px 16px}
+  .vb-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr;gap:24px}
+}
+@media(max-width:480px){
+  .vb-title{font-size:32px}
+  .standings-table{min-width:0}
+  .standings-table th,.standings-table td{padding:10px 8px;font-size:12px}
+  .vb-stats{gap:20px}
+  .vb-stat-v{font-size:22px}
+  .roster-avatar{width:36px;height:36px;font-size:13px}
+  .modal-box{padding:24px 18px 20px}
+  .modal-photo{width:80px;height:80px;font-size:28px}
+  .modal-name{font-size:18px}
+  .modal-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="logo" aria-label="BCE Esports Home">
+      <div class="logo-mark">B</div>
+      <div class="logo-text"><span class="logo-main">BCE</span><span class="logo-sub">ESPORTS</span></div>
+    </a>
+    <div class="nav-links" id="navLinks">
+      <a href="index.html" class="nav-link">Home</a>
+      <a href="tournaments.html" class="nav-link">Tournaments</a>
+      <a href="volleyball.html" class="nav-link active">Volleyball</a>
+      <a href="teams.html" class="nav-link">Teams</a>
+      <a href="results.html" class="nav-link">Results</a>
+      <a href="contact.html" class="nav-link">Contact</a>
+    </div>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu">
+      <svg fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
+  </div>
+</nav>
+
+<section class="vb-hero">
+  <div class="vb-hero-inner">
+    <nav class="vb-breadcrumb">
+      <a href="index.html">Home</a><span class="sep">/</span>
+      <a href="tournaments.html">Tournaments</a><span class="sep">/</span>
+      <span style="color:var(--vb);font-weight:600">Volleyball</span>
+    </nav>
+    <span class="vb-badge">🏐 Sport</span>
+    <h1 class="vb-title">Volley<span class="accent">ball</span></h1>
+    <p class="vb-desc">Browse Volleyball tournaments, view team rosters with player photos and skill levels, tap any player to see their full profile, follow live match results, and check the latest standings.</p>
+    <div class="vb-stats">
+      <div class="vb-stat"><div class="vb-stat-v" id="sTotal">—</div><div class="vb-stat-l">Tournaments</div></div>
+      <div class="vb-stat"><div class="vb-stat-v accent" id="sLive">—</div><div class="vb-stat-l">Live Now</div></div>
+      <div class="vb-stat"><div class="vb-stat-v" id="sTeams">—</div><div class="vb-stat-l">Teams</div></div>
+      <div class="vb-stat"><div class="vb-stat-v accent" id="sPlayers">—</div><div class="vb-stat-l">Players</div></div>
+    </div>
+  </div>
+</section>
+
+<div class="vb-filters">
+  <div class="vb-filters-inner">
+    <div class="vb-filter-tabs" id="filterTabs">
+      <button class="vb-filter-tab active" data-filter="all">All <span class="count" id="cAll">0</span></button>
+      <button class="vb-filter-tab" data-filter="upcoming">Upcoming <span class="count" id="cUp">0</span></button>
+      <button class="vb-filter-tab" data-filter="live">Live <span class="count" id="cLive">0</span></button>
+      <button class="vb-filter-tab" data-filter="completed">Completed <span class="count" id="cDone">0</span></button>
+      <button class="vb-filter-tab" id="refreshBtn" title="Refresh data">🔄 Refresh</button>
+    </div>
+    <div class="vb-search">
+      <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
+      <input type="text" id="searchInput" placeholder="Search tournaments...">
+    </div>
+  </div>
+</div>
+
+<section class="section">
+  <div class="container">
+    <div class="sec-head">
+      <span class="sec-label">Compete</span>
+      <h2 class="sec-title">Volleyball <span class="accent">Tournaments</span></h2>
+      <p style="color:var(--text2);margin-top:8px;font-size:14px">Click a tournament to register as an individual player. Tap <strong style="color:var(--vb)">👁 Preview</strong> to view teams, standings &amp; matches inline.</p>
+    </div>
+    <div class="vb-grid" id="tournGrid">
+      <div class="empty"><div class="empty-ico">⏳</div><div class="empty-title">Loading...</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="teamsSec" style="display:none">
+  <div class="container">
+    <div class="sec-head">
+      <span class="sec-label">Squads</span>
+      <h2 class="sec-title">Teams <span class="accent">& Rosters</span></h2>
+      <p style="color:var(--text2);margin-top:8px;font-size:14px" id="teamsTournName">—</p>
+      <p style="color:var(--text3);margin-top:4px;font-size:12px">👆 Tap any player to see their full profile + suggested teammates</p>
+    </div>
+    <div class="vb-grid" id="teamsGrid">
+      <div class="empty"><div class="empty-ico">👥</div><div class="empty-title">Loading teams...</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="standSec" style="display:none">
+  <div class="container">
+    <div class="sec-head">
+      <span class="sec-label">Rankings</span>
+      <h2 class="sec-title">Tournament <span class="accent">Standings</span></h2>
+      <p style="color:var(--text2);margin-top:8px;font-size:14px">FIVB points system: 3-0 or 3-1 win = 3 pts · 3-2 win = 2 pts · 3-2 loss = 1 pt</p>
+    </div>
+    <div class="standings-wrap">
+      <table class="standings-table">
+        <thead>
+          <tr>
+            <th style="width:60px">#</th><th>Team</th><th class="num">MP</th>
+            <th class="num">W</th><th class="num">L</th><th class="num">Sets</th><th class="num">Pts</th>
+          </tr>
+        </thead>
+        <tbody id="standBody">
+          <tr><td colspan="7" style="text-align:center;padding:40px;color:var(--text3)">Loading...</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="matchSec" style="display:none">
+  <div class="container">
+    <div class="sec-head">
+      <span class="sec-label">Match Center</span>
+      <h2 class="sec-title">Matches <span class="accent">& Results</span></h2>
+    </div>
+    <div class="matches-grid" id="matchesGrid">
+      <div class="empty"><div class="empty-ico">🎯</div><div class="empty-title">Loading matches...</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section alt">
+  <div class="container" style="text-align:center">
+    <h2 class="sec-title" style="margin-bottom:14px">Want Another <span class="accent">Game?</span></h2>
+    <p style="color:var(--text2);max-width:560px;margin:0 auto 24px;font-size:15px;line-height:1.6">Explore tournaments across every game — Free Fire, BGMI, Valorant, COD Mobile, and more.</p>
+    <a href="tournaments.html" class="btn btn-primary">View All Tournaments →</a>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="index.html" class="logo">
+        <div class="logo-mark">B</div>
+        <div class="logo-text"><span class="logo-main">BCE</span><span class="logo-sub">ESPORTS</span></div>
+      </a>
+      <p class="footer-tagline">The official competitive gaming platform of Bakhtiyarpur College of Engineering, Bihar.</p>
+    </div>
+    <div>
+      <h4 class="footer-heading">Platform</h4>
+      <div class="footer-links">
+        <a href="tournaments.html" class="footer-link">Tournaments</a>
+        <a href="teams.html" class="footer-link">Teams</a>
+        <a href="results.html" class="footer-link">Results</a>
+        <a href="contact.html" class="footer-link">Contact</a>
+      </div>
+    </div>
+    <div>
+      <h4 class="footer-heading">Games</h4>
+      <div class="footer-links">
+        <a href="tournaments.html" class="footer-link">Free Fire</a>
+        <a href="tournaments.html" class="footer-link">BGMI</a>
+        <a href="tournaments.html" class="footer-link">Valorant</a>
+        <a href="volleyball.html" class="footer-link">Volleyball</a>
+      </div>
+    </div>
+    <div>
+      <h4 class="footer-heading">Connect</h4>
+      <div class="footer-links">
+        <a href="mailto:Bcesports.team@gmail.com" class="footer-link">Email</a>
+        <a href="news.html" class="footer-link">News</a>
+        <a href="gallery.html" class="footer-link">Gallery</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2026 <strong>BCE Esports</strong> · Volleyball</p>
+    <p class="footer-note">Live Data · Backend Connected</p>
+  </div>
+</footer>
+
+<!-- ===== PLAYER MODAL ===== -->
+<div id="playerModal" class="modal-backdrop" style="display:none" aria-hidden="true">
+  <div class="modal-box" id="modalBox"></div>
+</div>
+
+<!-- ===== DATA FRESHNESS BADGE ===== -->
+<div id="dataFresh" class="data-fresh"></div>
+
+<script>
+(function() {
+  'use strict';
+
+  const API = "https://script.google.com/macros/s/AKfycbyr1jpPFtXFh2H6n9TV123vz8NOEsoOTBl6NHSLTG662vmvh2M-5VZIRs1Lri3s6QSnnw/exec";
+  const KEYWORDS = ['volleyball', 'volley ball', 'volley-ball', 'volley', 'vball'];
+  const REGISTER_PAGE = 'player-register.html';
+
+  /* localStorage keys */
+  const CACHE_KEY = 'bce_vb_cache_v1';
+  const LAST_PREVIEW_KEY = 'bce_vb_last_preview_v1';
+  const CACHE_FRESH_MS = 30 * 60 * 1000;   /* 30 minutes */
+
+  let allTournaments = [];
+  let activeTourn = null;
+  let filterStatus = 'all';
+  let searchQuery = '';
+  let currentTeams = [];       /* teams for currently previewed tournament */
+  let suggestionCache = new Map();
+
+  /* ---------- HELPERS ---------- */
+  function esc(s) {
+    return String(s==null?'':s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  }
+  function initials(name) {
+    const parts = String(name||'').trim().split(/\s+/).filter(Boolean);
+    if (!parts.length) return '?';
+    if (parts.length === 1) return parts[0].slice(0,2).toUpperCase();
+    return (parts[0][0] + parts[1][0]).toUpperCase();
+  }
+  function fmtPrize(p) {
+    const n = Number(p)||0;
+    if (n<=0) return '₹0';
+    if (n>=10000000) return '₹'+(n/10000000).toFixed(1).replace(/\.0$/,'')+'Cr';
+    if (n>=100000) return '₹'+(n/100000).toFixed(1).replace(/\.0$/,'')+'L';
+    if (n>=1000) return '₹'+(n/1000).toFixed(0)+'K';
+    return '₹'+n;
+  }
+  function fmtDate(s) {
+    if (!s) return 'TBA';
+    const d = new Date(s);
+    return isNaN(d) ? 'TBA' : d.toLocaleDateString('en-IN', { day:'numeric', month:'short', year:'numeric' });
+  }
+  function fmtDateTime(s) {
+    if (!s) return 'TBA';
+    const d = new Date(s);
+    return isNaN(d) ? 'TBA' : d.toLocaleString('en-IN', { day:'numeric', month:'short', hour:'2-digit', minute:'2-digit' });
+  }
+
+  /* ============ LEVEL + PHOTO HELPERS ============ */
+  function levelClass(level) {
+    const l = String(level || 'Beginner').toLowerCase();
+    return ['beginner','intermediate','advanced','expert','pro'].includes(l) ? 'lvl-'+l : 'lvl-beginner';
+  }
+  function levelBadgeHtml(level) {
+    const l = String(level || 'Beginner');
+    return '<span class="level-badge ' + levelClass(l) + '">' + esc(l) + '</span>';
+  }
+  function photoOrInitial(p, size) {
+    const url = p && p.PhotoURL;
+    const initial = initials(p && (p.IGN || p.FullName) || '?');
+    const px = size || 44;
+    if (url) {
+      return '<div class="roster-avatar" style="width:'+px+'px;height:'+px+'px">' +
+        '<img src="'+esc(url)+'" alt="" ' +
+        'onerror="this.style.display=\'none\';this.parentNode.textContent=\''+esc(initial)+'\'">' +
+        '</div>';
+    }
+    return '<div class="roster-avatar" style="width:'+px+'px;height:'+px+'px">' + esc(initial) + '</div>';
+  }
+  function modalPhotoHtml(p) {
+    const url = p && p.PhotoURL;
+    const initial = initials(p && (p.IGN || p.FullName) || '?');
+    if (url) {
+      return '<div class="modal-photo">' +
+        '<img src="'+esc(url)+'" alt="" ' +
+        'onerror="this.style.display=\'none\';this.parentNode.textContent=\''+esc(initial)+'\'">' +
+        '</div>';
+    }
+    return '<div class="modal-photo">' + esc(initial) + '</div>';
+  }
+
+  /* ============ localStorage CACHE ============ */
+  function readCache() {
+    try {
+      const raw = localStorage.getItem(CACHE_KEY);
+      if (!raw) return null;
+      const c = JSON.parse(raw);
+      if (!c || !c.ts) return null;
+      return c;
+    } catch(e) { return null; }
+  }
+  function writeCache(data) {
+    try {
+      const cache = Object.assign({ ts: Date.now() }, data);
+      localStorage.setItem(CACHE_KEY, JSON.stringify(cache));
+    } catch(e) {
+      /* localStorage full — try clearing then retry */
+      try { localStorage.removeItem(CACHE_KEY); } catch(e2) {}
+    }
+  }
+  function isCacheFresh(cache) {
+    if (!cache || !cache.ts) return false;
+    return (Date.now() - cache.ts) < CACHE_FRESH_MS;
+  }
+  function showFreshBadge(cache) {
+    const b = document.getElementById('dataFresh');
+    if (!b || !cache || !cache.ts) return;
+    const age = Date.now() - cache.ts;
+    const ageMins = Math.round(age / 60000);
+    const fresh = isCacheFresh(cache);
+    if (fresh) {
+      b.className = 'data-fresh show';
+      b.textContent = '✓ Fresh data · ' + ageMins + 'm ago';
+    } else {
+      b.className = 'data-fresh show stale';
+      b.textContent = '⏱ Cached · ' + ageMins + 'm ago';
+    }
+    setTimeout(() => b.classList.remove('show'), 5000);
+  }
+
+  /* ============ API ============ */
+  function isPublished(row) {
+    const p = row && row.IsPublished;
+    if (p === undefined || p === null || p === '') return true;
+    if (p === true) return true;
+    const s = String(p).toUpperCase().trim();
+    return s === 'TRUE' || s === '1' || s === 'YES';
+  }
+  function isGameVolleyball(g) {
+    if (!g) return false;
+    const hay = [g.Name||'', g.GameName||'', g.Title||'', g.Code||'', g.GameID||''].join(' ').toLowerCase();
+    return KEYWORDS.some(k => hay.indexOf(k) > -1);
+  }
+  function isVolleyballName(name) {
+    const n = String(name||'').toLowerCase().trim();
+    return KEYWORDS.some(k => n.indexOf(k) > -1);
+  }
+  async function api(action, params) {
+    const qs = new URLSearchParams(Object.assign({action}, params||{})).toString();
+    const r = await fetch(API + '?' + qs, {cache:'no-store'});
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    let j;
+    try { j = await r.json(); } catch (_) { throw new Error('Invalid JSON from server'); }
+    if (!j || !j.success) throw new Error((j && j.message) || 'Request failed');
+    return j.data;
+  }
+  function registerUrl(t) {
+    return REGISTER_PAGE + '?tid=' + encodeURIComponent(t.TournamentID || '') + '&gameId=' + encodeURIComponent(t.GameID || '');
+  }
+
+  /* ============ HERO STATS ============ */
+  function updateHeroStats() {
+    document.getElementById('sTotal').textContent = allTournaments.length;
+    document.getElementById('sLive').textContent = allTournaments.filter(t => String(t.Status||'').toLowerCase()==='live').length;
+  }
+  function updateCounts() {
+    const c = { all: allTournaments.length, upcoming: 0, live: 0, completed: 0 };
+    allTournaments.forEach(t => {
+      const s = String(t.Status||'upcoming').toLowerCase();
+      if (c[s] !== undefined) c[s]++;
+    });
+    document.getElementById('cAll').textContent = c.all;
+    document.getElementById('cUp').textContent = c.upcoming;
+    document.getElementById('cLive').textContent = c.live;
+    document.getElementById('cDone').textContent = c.completed;
+  }
+
+  /* ============ RENDER TOURNAMENTS ============ */
+  function renderTournaments() {
+    const grid = document.getElementById('tournGrid');
+    let list = allTournaments.filter(t => {
+      if (filterStatus !== 'all' && String(t.Status||'upcoming').toLowerCase() !== filterStatus) return false;
+      if (searchQuery) {
+        const hay = (String(t.Name||'') + ' ' + String(t.TournamentID||'')).toLowerCase();
+        if (!hay.includes(searchQuery)) return false;
+      }
+      return true;
+    });
+
+    if (list.length === 0) {
+      grid.innerHTML = '<div class="empty"><div class="empty-ico">' +
+        (filterStatus==='all' && !searchQuery ? '🏐' : '🔍') + '</div>' +
+        '<div class="empty-title">' +
+        (filterStatus==='all' && !searchQuery ? 'No Volleyball Tournaments Found' : 'No Matches') + '</div>' +
+        '<div class="empty-desc">' +
+        (filterStatus==='all' && !searchQuery ? 'No volleyball tournaments published yet.' : 'Try a different filter or search term.') +
+        '</div></div>';
+      return;
+    }
+
+    grid.innerHTML = list.map(t => {
+      const st = String(t.Status||'upcoming').toLowerCase();
+      const sCls = ['live','upcoming','completed'].includes(st) ? st : 'upcoming';
+      const banner = String(t.BannerURL||'').trim();
+      const fee = Number(t.EntryFee)>0 ? '₹'+t.EntryFee : 'Free';
+      const isActive = activeTourn && String(t.TournamentID) === String(activeTourn.TournamentID);
+      return '<a href="'+esc(registerUrl(t))+'" class="vb-card" style="'+(isActive?'border-color:var(--vb);box-shadow:0 0 30px var(--vb-glow);':'')+'">' +
+        '<div class="vb-banner">' +
+          (banner ? '<img src="'+esc(banner)+'" alt="" onerror="this.style.display=\'none\'">' : '') +
+          '<span class="vb-status '+sCls+'">'+esc(st.toUpperCase())+'</span>' +
+        '</div>' +
+        '<div class="vb-body">' +
+          '<div class="vb-name">'+esc(t.Name||'Tournament')+'</div>' +
+          '<div class="vb-date">📅 '+esc(fmtDate(t.TournamentStartAt))+'</div>' +
+          '<div class="vb-mini-stats">' +
+            '<div class="vb-mini-stat"><div class="vb-mini-v accent">'+fmtPrize(t.PrizePool)+'</div><div class="vb-mini-l">Prize</div></div>' +
+            '<div class="vb-mini-stat"><div class="vb-mini-v">'+fee+'</div><div class="vb-mini-l">Entry</div></div>' +
+            '<div class="vb-mini-stat"><div class="vb-mini-v">'+(t.MaxTeams||'∞')+'</div><div class="vb-mini-l">Slots</div></div>' +
+          '</div>' +
+          '<div class="vb-actions">' +
+            '<span class="vb-register-cta">Register →</span>' +
+            '<span class="vb-preview-btn" role="button" tabindex="0" ' +
+              'onclick="event.preventDefault();event.stopPropagation();previewTournament(\'' + esc(t.TournamentID) + '\')" ' +
+              'onkeydown="if(event.key===\'Enter\'||event.key===\' \'){event.preventDefault();event.stopPropagation();previewTournament(\'' + esc(t.TournamentID) + '\')}">' +
+              '👁 Preview' +
+            '</span>' +
+          '</div>' +
+        '</div>' +
+      '</a>';
+    }).join('');
+  }
+
+  window.previewTournament = async function(tid) {
+    const t = allTournaments.find(x => String(x.TournamentID) === String(tid));
+    if (!t) return;
+    activeTourn = t;
+    try { localStorage.setItem(LAST_PREVIEW_KEY, String(tid)); } catch(e) {}
+    renderTournaments();
+    document.getElementById('teamsTournName').textContent = 'Tournament: ' + (t.Name || '—');
+    document.getElementById('teamsSec').style.display = 'block';
+    document.getElementById('standSec').style.display = 'block';
+    document.getElementById('matchSec').style.display = 'block';
+    await loadDetails(tid);
+    document.getElementById('teamsSec').scrollIntoView({ behavior:'smooth', block:'start' });
+  };
+
+  async function loadDetails(tid) {
+    await Promise.all([loadTeams(tid), loadStandings(tid), loadMatches(tid)]);
+  }
+
+  /* ============ LOAD TEAMS (with cache) ============ */
+  async function loadTeams(tid) {
+    const grid = document.getElementById('teamsGrid');
+
+    /* 1. Try cache first */
+    const cache = readCache();
+    if (cache && cache.teams && cache.teams[tid]) {
+      currentTeams = cache.teams[tid];
+      renderTeams(cache.teams[tid], tid, true);
+    } else {
+      grid.innerHTML = '<div class="empty"><div class="empty-ico">⏳</div><div class="empty-title">Loading teams...</div></div>';
+    }
+
+    /* 2. Fetch fresh */
+    try {
+      const teams = await api('getAllTeamRosters', { tournamentId: tid });
+      currentTeams = teams || [];
+      renderTeams(teams, tid, false);
+      /* Save to cache */
+      const c = readCache() || { ts: Date.now(), tournaments: allTournaments, teams: {} };
+      c.teams = c.teams || {};
+      c.teams[tid] = teams || [];
+      c.ts = Date.now();
+      writeCache(c);
+    } catch(e) {
+      if (!(cache && cache.teams && cache.teams[tid])) {
+        grid.innerHTML = '<div class="empty"><div class="empty-ico">⚠️</div><div class="empty-title">Error</div><div class="empty-desc">'+esc(e.message)+'</div></div>';
+      }
+    }
+  }
+
+  function renderTeams(teams, tid, fromCache) {
+    const grid = document.getElementById('teamsGrid');
+    if (!teams || teams.length === 0) {
+      grid.innerHTML = '<div class="empty"><div class="empty-ico">👥</div><div class="empty-title">No Teams Yet</div><div class="empty-desc">Teams will appear once admin assigns registered players.</div></div>';
+      return;
+    }
+    const totalPlayers = teams.reduce((s,t) => s + (t.PlayerCount||0), 0);
+    document.getElementById('sTeams').textContent = teams.length;
+    document.getElementById('sPlayers').textContent = totalPlayers;
+
+    grid.innerHTML = teams.map(t => {
+      const roster = t.Players || [];
+      return '<div class="team-card">' +
+        '<div class="team-head">' +
+          '<div>' +
+            '<div><span class="team-name">'+esc(t.TeamName)+'</span>' +
+              (t.TeamTag ? '<span class="team-tag">'+esc(t.TeamTag)+'</span>' : '') + '</div>' +
+            '<div class="team-meta">'+roster.length+' players</div>' +
+          '</div>' +
+          '<div class="team-bid"><span class="team-bid-l">Total Bidding</span>₹'+(t.TotalBidding||0)+'</div>' +
+        '</div>' +
+        '<div class="roster">' + roster.map(p =>
+          '<div class="roster-item" data-player-id="'+esc(p.PlayerID)+'" data-team-id="'+esc(t.TeamID)+'">' +
+            photoOrInitial(p, 44) +
+            '<div class="pinfo">' +
+              '<div class="pname-row">' +
+                '<span class="pname">'+esc(p.FullName||'')+'</span>' +
+                levelBadgeHtml(p.Level) +
+              '</div>' +
+              '<div class="pign">'+esc(p.IGN||'')+'</div>' +
+            '</div>' +
+            '<div class="pinfo-right">' +
+              '<div class="ppos">'+esc(p.Position||'Any')+'</div>' +
+              '<div class="pbid">₹'+(p.BiddingAmount||0)+'</div>' +
+            '</div>' +
+          '</div>'
+        ).join('') + '</div>' +
+      '</div>';
+    }).join('');
+  }
+
+  /* ============ PLAYER MODAL ============ */
+  function openPlayerModal(playerId, teamId) {
+    const team = currentTeams.find(t => String(t.TeamID) === String(teamId));
+    if (!team) return;
+    const p = (team.Players || []).find(x => String(x.PlayerID) === String(playerId));
+    if (!p) return;
+
+    const modalBox = document.getElementById('modalBox');
+    const modal = document.getElementById('playerModal');
+
+    /* Base info */
+    const grid = [
+      ['Position', p.Position || 'Any'],
+      ['Skill Level', p.Level || 'Beginner', 'level'],
+      ['Bidding', '₹' + (p.BiddingAmount||0), 'accent'],
+      ['Team', team.TeamName || '—'],
+      ['College', p.CollegeName || '—'],
+      ['Branch', p.Branch || '—'],
+      ['Year', p.Year || '—'],
+      ['Game UID', p.GameUID || '—']
+    ];
+
+    const gridHtml = grid.map(([label, val, cls]) => {
+      let v = esc(String(val));
+      if (cls === 'level') v = levelBadgeHtml(val);
+      else if (cls === 'accent') v = '<span style="color:var(--vb)">' + v + '</span>';
+      return '<div><label>' + esc(label) + '</label><span>' + v + '</span></div>';
+    }).join('');
+
+    modalBox.innerHTML =
+      '<button class="modal-close" onclick="closePlayerModal()" aria-label="Close">✕</button>' +
+      '<div class="modal-header">' +
+        modalPhotoHtml(p) +
+        '<div class="modal-info">' +
+          '<h2 class="modal-name">' + esc(p.FullName||'Unknown') + '</h2>' +
+          '<div class="modal-ign">@' + esc(p.IGN||'—') + '</div>' +
+          levelBadgeHtml(p.Level) +
+        '</div>' +
+      '</div>' +
+      '<div class="modal-grid">' + gridHtml + '</div>' +
+      '<div class="modal-suggestions" id="modalSuggestions">' +
+        '<h3>Loading suggestions...</h3>' +
+      '</div>';
+
+    modal.style.display = 'flex';
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+
+    /* Load suggestions async */
+    loadSuggestions(p.PlayerID);
+  }
+
+  async function loadSuggestions(playerId) {
+    const box = document.getElementById('modalSuggestions');
+    if (!box) return;
+
+    try {
+      let suggestions;
+      if (suggestionCache.has(playerId)) {
+        suggestions = suggestionCache.get(playerId);
+      } else {
+        suggestions = await api('getSuggestedTeammates', { playerId });
+        suggestionCache.set(playerId, suggestions || []);
+      }
+
+      if (!suggestions || suggestions.length === 0) {
+        box.innerHTML = '<h3>Suggested Teammates</h3>' +
+          '<div style="color:#6d6d78;font-size:13px;padding:12px;text-align:center;background:rgba(0,0,0,.2);border-radius:8px;">No similar players found (need same college or branch/year)</div>';
+        return;
+      }
+
+      box.innerHTML = '<h3>Suggested Teammates (' + suggestions.length + ')</h3>' +
+        suggestions.map(s => {
+          const url = s.PhotoURL;
+          const ini = initials(s.IGN || s.FullName || '?');
+          const photo = url
+            ? '<div class="suggestion-photo"><img src="'+esc(url)+'" alt="" onerror="this.style.display=\'none\';this.parentNode.textContent=\''+esc(ini)+'\'"></div>'
+            : '<div class="suggestion-photo">'+esc(ini)+'</div>';
+          const metaParts = [];
+          if (s.CollegeName) metaParts.push(s.CollegeName);
+          if (s.Branch) metaParts.push(s.Branch);
+          if (s.Year) metaParts.push(s.Year + ' Year');
+          const meta = metaParts.join(' · ') || 'No college info';
+          return '<div class="suggestion-item">' +
+            photo +
+            '<div class="suggestion-info">' +
+              '<div class="suggestion-name">'+esc(s.FullName || s.IGN || 'Player')+'</div>' +
+              '<div class="suggestion-meta">@'+esc(s.IGN||'—')+' · '+esc(meta)+'</div>' +
+            '</div>' +
+            '<div class="suggestion-score">'+s.SimilarityScore+'/6</div>' +
+          '</div>';
+        }).join('');
+    } catch(e) {
+      box.innerHTML = '<h3>Suggested Teammates</h3>' +
+        '<div style="color:#6d6d78;font-size:13px;padding:12px;text-align:center;">Unable to load suggestions</div>';
+    }
+  }
+
+  window.closePlayerModal = function() {
+    document.getElementById('playerModal').style.display = 'none';
+    document.getElementById('playerModal').setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  };
+
+  /* Close modal on backdrop click or ESC */
+  document.getElementById('playerModal').addEventListener('click', e => {
+    if (e.target.id === 'playerModal') window.closePlayerModal();
+  });
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') window.closePlayerModal();
+  });
+
+  /* Roster click handler — delegation */
+  document.getElementById('teamsGrid').addEventListener('click', e => {
+    const item = e.target.closest('.roster-item');
+    if (!item) return;
+    const pid = item.dataset.playerId;
+    const tid = item.dataset.teamId;
+    if (pid && tid) openPlayerModal(pid, tid);
+  });
+
+  /* ============ STANDINGS ============ */
+  async function loadStandings(tid) {
+    const tbody = document.getElementById('standBody');
+    /* cache first */
+    const cache = readCache();
+    if (cache && cache.standings && cache.standings[tid]) {
+      renderStandings(cache.standings[tid]);
+    } else {
+      tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:40px;color:var(--text3)">Loading standings...</td></tr>';
+    }
+    try {
+      const rows = await api('getStandings', { tournamentId: tid });
+      renderStandings(rows);
+      const c = readCache() || { ts: Date.now() };
+      c.standings = c.standings || {};
+      c.standings[tid] = rows || [];
+      c.ts = Date.now();
+      writeCache(c);
+    } catch(e) {
+      if (!(cache && cache.standings && cache.standings[tid])) {
+        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:40px;color:var(--text3)">Unable to load standings</td></tr>';
+      }
+    }
+  }
+  function renderStandings(rows) {
+    const tbody = document.getElementById('standBody');
+    if (!rows || rows.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:40px;color:var(--text3)">No standings yet — check back after matches begin.</td></tr>';
+      return;
+    }
+    const sorted = rows.slice().sort((a,b) => Number(a.Rank||999) - Number(b.Rank||999));
+    tbody.innerHTML = sorted.map(s => {
+      const r = Number(s.Rank)||999;
+      const rCls = r<=3 ? 'rank-'+r : '';
+      return '<tr class="'+rCls+'">' +
+        '<td><span class="rank-badge">'+r+'</span></td>' +
+        '<td><div class="team-cell"><div class="team-cell-logo">'+esc(initials(s.TeamName||'T'))+'</div><div class="team-cell-name">'+esc(s.TeamName||'—')+'</div></div></td>' +
+        '<td class="num">'+(s.MatchesPlayed||0)+'</td>' +
+        '<td class="num" style="color:#4ade80">'+(s.Wins||0)+'</td>' +
+        '<td class="num" style="color:#f87171">'+(s.Losses||0)+'</td>' +
+        '<td class="num">'+(s.SetsWon||0)+' / '+(s.SetsLost||0)+'</td>' +
+        '<td class="num" style="color:var(--vb);font-size:15px">'+(s.Points||0)+'</td>' +
+      '</tr>';
+    }).join('');
+  }
+
+  /* ============ MATCHES ============ */
+  async function loadMatches(tid) {
+    const grid = document.getElementById('matchesGrid');
+    const cache = readCache();
+    if (cache && cache.matches && cache.matches[tid]) {
+      renderMatches(cache.matches[tid], cache.sets || {});
+    } else {
+      grid.innerHTML = '<div class="empty"><div class="empty-ico">⏳</div><div class="empty-title">Loading matches...</div></div>';
+    }
+    try {
+      const matches = await api('getMatches', { tournamentId: tid });
+      const setsByMatch = Object.assign({}, (cache && cache.sets) || {});
+      const completedMatches = (matches || []).filter(m => String(m.Status||'').toLowerCase() === 'completed');
+      await Promise.all(completedMatches.map(async m => {
+        try {
+          const sets = await api('getVolleyballMatchSets', { matchId: m.MatchID });
+          setsByMatch[m.MatchID] = sets || [];
+        } catch(e) { setsByMatch[m.MatchID] = []; }
+      }));
+      renderMatches(matches, setsByMatch);
+      const c = readCache() || { ts: Date.now() };
+      c.matches = c.matches || {};
+      c.matches[tid] = matches || [];
+      c.sets = setsByMatch;
+      c.ts = Date.now();
+      writeCache(c);
+    } catch(e) {
+      if (!(cache && cache.matches && cache.matches[tid])) {
+        grid.innerHTML = '<div class="empty"><div class="empty-ico">⚠️</div><div class="empty-title">Error</div><div class="empty-desc">'+esc(e.message)+'</div></div>';
+      }
+    }
+  }
+  function renderMatches(matches, setsByMatch) {
+    const grid = document.getElementById('matchesGrid');
+    if (!matches || matches.length === 0) {
+      grid.innerHTML = '<div class="empty"><div class="empty-ico">🎯</div><div class="empty-title">No Matches Yet</div><div class="empty-desc">Matches will be scheduled by admin soon.</div></div>';
+      return;
+    }
+    const sorted = matches.slice().sort((a,b) => new Date(b.ScheduledAt||0) - new Date(a.ScheduledAt||0));
+    grid.innerHTML = sorted.map(m => {
+      const teams = m.Teams || [];
+      const t1 = teams[0]||{}, t2 = teams[1]||{};
+      const isComplete = String(m.Status||'').toLowerCase() === 'completed';
+      const isLive = String(m.Status||'').toLowerCase() === 'live';
+      const sets = setsByMatch[m.MatchID] || [];
+      let t1SetWins = 0, t2SetWins = 0, t1TotalPts = 0, t2TotalPts = 0;
+      sets.forEach(s => {
+        const s1 = Number(s.Team1Score)||0;
+        const s2 = Number(s.Team2Score)||0;
+        if (s1 > s2) t1SetWins++; else if (s2 > s1) t2SetWins++;
+        t1TotalPts += s1; t2TotalPts += s2;
+      });
+      const t1Winner = t1SetWins > t2SetWins || (t1SetWins === t2SetWins && t1TotalPts > t2TotalPts && isComplete);
+      const t2Winner = t2SetWins > t1SetWins || (t1SetWins === t2SetWins && t2TotalPts > t1TotalPts && isComplete);
+      const setsDisplay = sets.length > 0 ? sets.map(s => s.Team1Score + '-' + s.Team2Score).join(' · ') : null;
+      return '<div class="match-card'+(isLive?' live':'')+'">' +
+        '<div class="match-head">' +
+          '<div>' +
+            '<div class="match-round">'+esc(m.Round||'Match')+'</div>' +
+            '<div class="match-time">'+esc(fmtDateTime(m.ScheduledAt))+'</div>' +
+          '</div>' +
+          '<span class="vb-status '+ (isLive?'live':isComplete?'completed':'upcoming') +'">'+esc((m.Status||'upcoming').toUpperCase())+'</span>' +
+        '</div>' +
+        '<div class="match-teams">' +
+          '<div class="match-team-row'+(t1Winner?' winner':'')+'">' +
+            '<div class="match-team-info">' +
+              '<div class="match-team-logo">'+esc(initials(t1.TeamName||'?'))+'</div>' +
+              '<div class="match-team-name">'+esc(t1.TeamName||'TBD')+'</div>' +
+            '</div>' +
+            '<div class="match-team-score">'+(isComplete ? t1SetWins : (sets.length>0 ? t1TotalPts : '—'))+'</div>' +
+          '</div>' +
+          '<div class="match-team-row'+(t2Winner?' winner':'')+'">' +
+            '<div class="match-team-info">' +
+              '<div class="match-team-logo">'+esc(initials(t2.TeamName||'?'))+'</div>' +
+              '<div class="match-team-name">'+esc(t2.TeamName||'TBD')+'</div>' +
+            '</div>' +
+            '<div class="match-team-score">'+(isComplete ? t2SetWins : (sets.length>0 ? t2TotalPts : '—'))+'</div>' +
+          '</div>' +
+          (setsDisplay ? '<div class="match-sets">SETS: '+esc(setsDisplay)+'</div>' : '') +
+        '</div>' +
+      '</div>';
+    }).join('');
+  }
+
+  /* ============ INIT ============ */
+  async function init() {
+    /* 1. Try cache first */
+    const cache = readCache();
+    if (cache && cache.tournaments && Array.isArray(cache.tournaments)) {
+      allTournaments = cache.tournaments;
+      updateHeroStats();
+      updateCounts();
+      renderTournaments();
+      showFreshBadge(cache);
+    }
+
+    /* 2. Fetch fresh */
+    try {
+      const [tourns, games] = await Promise.all([
+        api('getTournaments').catch(e => { console.error('getTournaments:', e); return null; }),
+        api('getGames').catch(e => { console.warn('getGames:', e); return []; })
+      ]);
+
+      if (tourns === null) {
+        if (allTournaments.length === 0) {
+          document.getElementById('tournGrid').innerHTML =
+            '<div class="empty"><div class="empty-ico">⚠️</div>' +
+            '<div class="empty-title">Cannot reach server</div>' +
+            '<div class="empty-desc">Failed to load tournaments. Check your connection.</div></div>';
+        }
+        return;
+      }
+
+      const vbGameIds = new Set();
+      (games || []).forEach(g => {
+        if (isGameVolleyball(g)) {
+          const gid = String(g.GameID || '').trim().toUpperCase();
+          if (gid) vbGameIds.add(gid);
+        }
+      });
+
+      allTournaments = (tourns || []).filter(t => {
+        if (!isPublished(t)) return false;
+        if (String(t.Status || '').toLowerCase() === 'archived') return false;
+        const gid = String(t.GameID || '').trim().toUpperCase();
+        if (gid && vbGameIds.has(gid)) return true;
+        if (isVolleyballName(t.Name)) return true;
+        return false;
+      });
+
+      const order = { live: 0, upcoming: 1, completed: 2 };
+      allTournaments.sort((a, b) =>
+        (order[String(a.Status||'upcoming').toLowerCase()] ?? 9) -
+        (order[String(b.Status||'upcoming').toLowerCase()] ?? 9)
+      );
+
+      updateHeroStats();
+      updateCounts();
+      renderTournaments();
+
+      /* Save tournaments to cache */
+      const c = readCache() || { teams:{}, standings:{}, matches:{}, sets:{} };
+      c.tournaments = allTournaments;
+      c.ts = Date.now();
+      writeCache(c);
+
+      /* Auto-preview last visited tournament (from URL or localStorage) */
+      const urlParams = new URLSearchParams(window.location.search);
+      let tidToPreview = urlParams.get('preview');
+      if (!tidToPreview) {
+        try { tidToPreview = localStorage.getItem(LAST_PREVIEW_KEY); } catch(e) {}
+      }
+      if (tidToPreview && allTournaments.length > 0) {
+        const found = allTournaments.find(x => String(x.TournamentID) === String(tidToPreview));
+        if (found) await window.previewTournament(tidToPreview);
+      }
+
+      if (allTournaments.length === 0) {
+        document.getElementById('teamsSec').style.display = 'none';
+        document.getElementById('standSec').style.display = 'none';
+        document.getElementById('matchSec').style.display = 'none';
+      }
+    } catch(e) {
+      if (allTournaments.length === 0) {
+        document.getElementById('tournGrid').innerHTML =
+          '<div class="empty"><div class="empty-ico">⚠️</div>' +
+          '<div class="empty-title">Error Loading</div>' +
+          '<div class="empty-desc">' + esc(e.message || 'Please try again later.') + '</div></div>';
+      }
+    }
+  }
+
+  /* ============ REFRESH ============ */
+  function refreshData() {
+    try { localStorage.removeItem(CACHE_KEY); } catch(e) {}
+    suggestionCache.clear();
+    location.reload();
+  }
+
+  /* ============ EVENTS ============ */
+  document.querySelectorAll('.vb-filter-tab[data-filter]').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.vb-filter-tab[data-filter]').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      filterStatus = tab.dataset.filter;
+      renderTournaments();
+    });
+  });
+
+  document.getElementById('refreshBtn').addEventListener('click', refreshData);
+
+  document.getElementById('searchInput').addEventListener('input', e => {
+    searchQuery = e.target.value.toLowerCase().trim();
+    renderTournaments();
+  });
+
+  document.getElementById('navToggle').addEventListener('click', () => {
+    document.getElementById('navLinks').classList.toggle('open');
+  });
+
+  init();
+})();
+</script>
+</body> 
+</html>
