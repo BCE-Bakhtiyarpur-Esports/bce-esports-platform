@@ -3,160 +3,690 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Player Registration — BCE Esports</title>
+<title>Player Registration — BCE Volleyball</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/main.css">
 <style>
-*,*::before,*::after{box-sizing:border-box}
-body{margin:0;font-family:'Rajdhani',sans-serif;background:#0a0a0d;color:#fff;min-height:100vh;line-height:1.5}
-.reg-wrap{max-width:680px;margin:0 auto;padding:24px 16px 64px}
-.reg-head{text-align:center;padding:32px 0 24px}
-.reg-eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:'Orbitron',sans-serif;font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:#f59e0b;padding:6px 14px;border-radius:100px;background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.3);margin-bottom:16px}
-.reg-title{font-family:'Orbitron',sans-serif;font-weight:900;font-size:clamp(26px,5vw,36px);text-transform:uppercase;letter-spacing:1px;margin:0 0 8px}
-.reg-title .accent{color:#f59e0b}
-.reg-sub{color:#a3a3ad;font-size:15px;margin:0}
-.card{background:#121218;border:1px solid rgba(255,255,255,.09);border-radius:16px;padding:28px 22px;margin-bottom:20px;box-shadow:0 14px 40px rgba(0,0,0,.28)}
-.card-title{font-family:'Orbitron',sans-serif;font-weight:800;font-size:15px;text-transform:uppercase;letter-spacing:1px;margin:0 0 20px;padding-bottom:14px;border-bottom:1px solid rgba(255,255,255,.09);color:#f59e0b}
-.field{margin-bottom:16px}
-.field label{display:block;font-family:'Orbitron',sans-serif;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1.2px;color:#a3a3ad;margin-bottom:6px}
-.field label .req{color:#e10600}
-.field input,.field select,.field textarea{width:100%;padding:12px 14px;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.16);color:#fff;font-family:'Rajdhani',sans-serif;font-size:15px;border-radius:10px;outline:none;transition:all .25s}
-.field input:focus,.field select:focus,.field textarea:focus{border-color:#f59e0b;box-shadow:0 0 0 3px rgba(245,158,11,.15)}
-.field textarea{resize:vertical;min-height:70px}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.upload{border:1.5px dashed rgba(255,255,255,.2);border-radius:12px;padding:22px 16px;text-align:center;cursor:pointer;background:rgba(0,0,0,.25);transition:all .25s}
-.upload:hover{border-color:#f59e0b;background:rgba(245,158,11,.04)}
-.upload.has-file{border-color:#22c55e;background:rgba(34,197,94,.06);border-style:solid}
-.upload input{display:none}
-.upload-ico{font-size:26px;margin-bottom:6px}
-.upload-txt{font-size:13px;color:#a3a3ad}
-.upload.has-file .upload-txt{color:#4ade80}
-.upload-hint{font-size:11px;color:#6d6d78;margin-top:6px;font-family:'Rajdhani',sans-serif;text-transform:none;letter-spacing:0;font-weight:400}
-.photo-preview{width:88px;height:88px;border-radius:50%;object-fit:cover;border:3px solid #f59e0b;margin:0 auto 10px;display:none;box-shadow:0 0 20px rgba(245,158,11,.4)}
-.photo-preview.show{display:block}
-.submit-btn{width:100%;padding:16px;background:linear-gradient(135deg,#f59e0b,#c2410c);border:none;border-radius:10px;font-family:'Orbitron',sans-serif;font-weight:900;font-size:13px;letter-spacing:2px;text-transform:uppercase;color:#fff;cursor:pointer;box-shadow:0 8px 28px rgba(245,158,11,.3);transition:all .3s}
-.submit-btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 12px 36px rgba(245,158,11,.4)}
-.submit-btn:disabled{opacity:.5;cursor:not-allowed}
-.alert{padding:14px 16px;border-radius:10px;margin-bottom:16px;font-size:14px;line-height:1.5}
-.alert.error{background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.4);color:#f87171}
-.alert.success{background:rgba(34,197,94,.1);border:1px solid rgba(34,197,94,.4);color:#4ade80}
-.alert.draft{background:rgba(34,211,238,.1);border:1px solid rgba(34,211,238,.4);color:#67e8f9}
-.tourn-card{background:linear-gradient(135deg,rgba(245,158,11,.08),transparent);border:1px solid rgba(245,158,11,.35);border-radius:12px;padding:16px;margin-bottom:20px}
-.tourn-name{font-family:'Orbitron',sans-serif;font-weight:700;color:#fff;font-size:14px;margin-bottom:4px}
-.tourn-meta{font-size:12px;color:#a3a3ad}
-.success-box{text-align:center;padding:40px 24px}
-.success-ico{font-size:64px;margin-bottom:16px}
-.success-title{font-family:'Orbitron',sans-serif;font-size:22px;color:#4ade80;margin-bottom:12px;text-transform:uppercase;letter-spacing:1px}
-.success-id{display:inline-block;background:rgba(0,0,0,.4);border:1px solid rgba(34,197,94,.4);border-radius:10px;padding:14px 24px;font-family:'Orbitron',sans-serif;font-size:18px;font-weight:900;color:#4ade80;letter-spacing:1px;margin:12px 0;word-break:break-all}
-.success-msg{color:#a3a3ad;font-size:14px;line-height:1.6;margin:16px 0 24px}
-.level-pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:100px;font-family:'Orbitron',sans-serif;font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase}
-.lvl-beginner{color:#4ade80;background:rgba(34,197,94,.15);border:1px solid rgba(34,197,94,.4)}
-.lvl-intermediate{color:#fbbf24;background:rgba(245,158,11,.15);border:1px solid rgba(245,158,11,.4)}
-.lvl-advanced{color:#22d3ee;background:rgba(34,211,238,.15);border:1px solid rgba(34,211,238,.4)}
-.lvl-expert{color:#f472b6;background:rgba(244,114,182,.15);border:1px solid rgba(244,114,182,.4)}
-.lvl-pro{color:#a78bfa;background:rgba(167,139,250,.15);border:1px solid rgba(167,139,250,.4)}
-.draft-badge{position:fixed;bottom:16px;left:16px;background:rgba(34,211,238,.95);color:#0a0a0d;font-family:'Orbitron',sans-serif;font-size:10px;font-weight:700;letter-spacing:1px;padding:8px 14px;border-radius:6px;box-shadow:0 4px 16px rgba(34,211,238,.4);z-index:100;display:none}
-.draft-badge.show{display:block}
-@media(max-width:640px){.row{grid-template-columns:1fr}}
+  :root {
+    --vb-orange: #ff7a2f;
+    --vb-orange-bright: #ff9447;
+    --vb-orange-deep: #e05e15;
+    --vb-sand: #f4d8a8;
+    --vb-sand-deep: #c9a56a;
+    --vb-blue: #3b82f6;
+    --vb-blue-deep: #1e3a8a;
+    --vb-green: #4ade80;
+    --vb-red: #f87171;
+    --vb-bg: #0a0a0d;
+    --vb-card: #121218;
+    --vb-border: rgba(255,255,255,.08);
+    --vb-text: #fff;
+    --vb-muted: #a3a3ad;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    font-family: 'Rajdhani', sans-serif;
+    background: var(--vb-bg);
+    color: var(--vb-text);
+    min-height: 100vh;
+    line-height: 1.5;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  /* ===== COURT BACKGROUND PATTERN ===== */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(circle at 20% 20%, rgba(255,122,47,.08) 0%, transparent 40%),
+      radial-gradient(circle at 80% 80%, rgba(59,130,246,.06) 0%, transparent 40%),
+      linear-gradient(135deg, transparent 40%, rgba(255,122,47,.03) 50%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+  body::after {
+    content: '🏐';
+    position: fixed;
+    bottom: -40px; right: -40px;
+    font-size: 400px;
+    opacity: .02;
+    pointer-events: none;
+    z-index: 0;
+    transform: rotate(-15deg);
+  }
+
+  .reg-wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 24px 16px 80px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ===== HEADER ===== */
+  .reg-head {
+    text-align: center;
+    padding: 40px 0 32px;
+    position: relative;
+  }
+  .reg-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--vb-orange);
+    padding: 8px 18px;
+    border-radius: 100px;
+    background: rgba(255,122,47,.1);
+    border: 1px solid rgba(255,122,47,.3);
+    margin-bottom: 20px;
+    box-shadow: 0 0 24px rgba(255,122,47,.15);
+  }
+  .reg-eyebrow::before,
+  .reg-eyebrow::after {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--vb-orange);
+    border-radius: 50%;
+    box-shadow: 0 0 8px var(--vb-orange);
+  }
+  .reg-title {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 900;
+    font-size: clamp(28px, 6vw, 42px);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin: 0 0 12px;
+    line-height: 1.1;
+  }
+  .reg-title .accent {
+    color: var(--vb-orange);
+    text-shadow: 0 0 32px rgba(255,122,47,.4);
+  }
+  .reg-sub {
+    color: var(--vb-muted);
+    font-size: 15px;
+    margin: 0 auto;
+    max-width: 460px;
+    line-height: 1.6;
+  }
+
+  /* ===== NET DIVIDER ===== */
+  .net-divider {
+    height: 3px;
+    background: linear-gradient(90deg,
+      transparent 0%,
+      var(--vb-orange) 15%,
+      var(--vb-orange-bright) 50%,
+      var(--vb-orange) 85%,
+      transparent 100%);
+    border-radius: 2px;
+    margin: 28px 0;
+    position: relative;
+    opacity: .5;
+  }
+  .net-divider::before,
+  .net-divider::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    width: 8px; height: 8px;
+    background: var(--vb-orange);
+    border-radius: 50%;
+    transform: translateY(-50%);
+    box-shadow: 0 0 12px var(--vb-orange);
+  }
+  .net-divider::before { left: 8%; }
+  .net-divider::after { right: 8%; }
+
+  /* ===== CARDS ===== */
+  .card {
+    background: linear-gradient(165deg, var(--vb-card), rgba(255,122,47,.02));
+    border: 1px solid var(--vb-border);
+    border-radius: 18px;
+    padding: 0;
+    margin-bottom: 20px;
+    box-shadow: 0 14px 48px rgba(0,0,0,.35);
+    overflow: hidden;
+    position: relative;
+  }
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--vb-orange), var(--vb-orange-bright), var(--vb-orange));
+  }
+
+  .card-header {
+    padding: 24px 26px 18px;
+    background: linear-gradient(180deg, rgba(255,122,47,.08), transparent);
+    border-bottom: 1px dashed rgba(255,122,47,.2);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .card-header .icon {
+    width: 40px; height: 40px;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(255,122,47,.15);
+    border: 1px solid rgba(255,122,47,.3);
+    border-radius: 10px;
+    font-size: 20px;
+  }
+  .card-header-text {
+    flex: 1;
+  }
+  .card-title {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 900;
+    font-size: 15px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin: 0 0 2px;
+    color: #fff;
+  }
+  .card-subtitle {
+    font-size: 12px;
+    color: var(--vb-muted);
+    margin: 0;
+    font-family: 'Rajdhani', sans-serif;
+    letter-spacing: 0;
+    text-transform: none;
+    font-weight: 400;
+  }
+  .card-body {
+    padding: 24px 26px 28px;
+  }
+
+  /* ===== FIELDS ===== */
+  .field { margin-bottom: 18px; }
+  .field label {
+    display: block;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.4px;
+    color: var(--vb-muted);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .field label .req { color: var(--vb-orange); }
+  .field input,
+  .field select,
+  .field textarea {
+    width: 100%;
+    padding: 13px 16px;
+    background: rgba(0,0,0,.4);
+    border: 1px solid rgba(255,255,255,.12);
+    color: #fff;
+    font-family: 'Rajdhani', sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    border-radius: 10px;
+    outline: none;
+    transition: all .25s;
+  }
+  .field input::placeholder { color: rgba(163,163,173,.5); }
+  .field input:focus,
+  .field select:focus,
+  .field textarea:focus {
+    border-color: var(--vb-orange);
+    box-shadow: 0 0 0 3px rgba(255,122,47,.18);
+    background: rgba(255,122,47,.03);
+  }
+  .field textarea { resize: vertical; min-height: 70px; }
+  .row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+  .field-hint {
+    font-size: 11px;
+    color: var(--vb-muted);
+    margin-top: 6px;
+    line-height: 1.4;
+    font-family: 'Rajdhani', sans-serif;
+  }
+
+  /* ===== UPLOAD AREA ===== */
+  .upload {
+    border: 1.5px dashed rgba(255,122,47,.35);
+    border-radius: 14px;
+    padding: 28px 20px;
+    text-align: center;
+    cursor: pointer;
+    background: linear-gradient(135deg, rgba(255,122,47,.03), transparent);
+    transition: all .25s;
+    position: relative;
+    overflow: hidden;
+  }
+  .upload:hover {
+    border-color: var(--vb-orange);
+    background: rgba(255,122,47,.06);
+    transform: translateY(-2px);
+  }
+  .upload.has-file {
+    border-color: var(--vb-green);
+    border-style: solid;
+    background: linear-gradient(135deg, rgba(34,197,94,.06), transparent);
+  }
+  .upload input { display: none; }
+  .upload-ico {
+    font-size: 32px;
+    margin-bottom: 10px;
+    display: block;
+  }
+  .upload-txt {
+    font-size: 14px;
+    color: #fff;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  .upload.has-file .upload-txt {
+    color: var(--vb-green);
+  }
+  .upload-hint {
+    font-size: 11px;
+    color: var(--vb-muted);
+    margin-top: 4px;
+    font-family: 'Rajdhani', sans-serif;
+  }
+
+  .photo-preview {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid var(--vb-orange);
+    margin: 0 auto 14px;
+    display: none;
+    box-shadow:
+      0 0 0 6px rgba(255,122,47,.15),
+      0 8px 24px rgba(0,0,0,.4);
+  }
+  .photo-preview.show { display: block; }
+
+  /* ===== SUBMIT BUTTON ===== */
+  .submit-btn {
+    width: 100%;
+    padding: 18px;
+    background: linear-gradient(135deg, var(--vb-orange), var(--vb-orange-deep));
+    border: none;
+    border-radius: 12px;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 900;
+    font-size: 13px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: #fff;
+    cursor: pointer;
+    box-shadow: 0 10px 32px rgba(255,122,47,.35);
+    transition: all .3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .submit-btn::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,.2), transparent);
+    transition: left .5s;
+  }
+  .submit-btn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 44px rgba(255,122,47,.5);
+  }
+  .submit-btn:hover:not(:disabled)::before { left: 100%; }
+  .submit-btn:disabled { opacity: .5; cursor: not-allowed; }
+
+  /* ===== ALERTS ===== */
+  .alert {
+    padding: 14px 18px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    font-size: 14px;
+    line-height: 1.5;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-weight: 500;
+  }
+  .alert.error {
+    background: rgba(239,68,68,.1);
+    border: 1px solid rgba(239,68,68,.4);
+    color: #f87171;
+  }
+  .alert.success {
+    background: rgba(34,197,94,.1);
+    border: 1px solid rgba(34,197,94,.4);
+    color: var(--vb-green);
+  }
+  .alert.draft {
+    background: rgba(34,211,238,.1);
+    border: 1px solid rgba(34,211,238,.4);
+    color: #67e8f9;
+  }
+
+  /* ===== TOURNAMENT CARD ===== */
+  .tourn-card {
+    background: linear-gradient(135deg, rgba(255,122,47,.12), rgba(255,122,47,.02));
+    border: 1px solid rgba(255,122,47,.35);
+    border-radius: 14px;
+    padding: 18px 20px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    position: relative;
+    overflow: hidden;
+  }
+  .tourn-card::after {
+    content: '🏐';
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 36px;
+    opacity: .15;
+  }
+  .tourn-icon {
+    width: 48px; height: 48px;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(255,122,47,.15);
+    border: 1px solid rgba(255,122,47,.3);
+    border-radius: 12px;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+  .tourn-info { flex: 1; }
+  .tourn-name {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 700;
+    color: #fff;
+    font-size: 15px;
+    margin-bottom: 4px;
+  }
+  .tourn-meta {
+    font-size: 12px;
+    color: var(--vb-muted);
+    font-family: 'Rajdhani', sans-serif;
+    letter-spacing: .3px;
+  }
+
+  /* ===== SUCCESS BOX ===== */
+  .success-box {
+    text-align: center;
+    padding: 48px 28px;
+  }
+  .success-ico {
+    font-size: 80px;
+    margin-bottom: 20px;
+    animation: popIn .5s ease;
+  }
+  @keyframes popIn {
+    0% { transform: scale(0); }
+    60% { transform: scale(1.15); }
+    100% { transform: scale(1); }
+  }
+  .success-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 24px;
+    color: var(--vb-green);
+    margin-bottom: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+  }
+  .success-id {
+    display: inline-block;
+    background: rgba(0,0,0,.5);
+    border: 2px solid rgba(34,197,94,.4);
+    border-radius: 12px;
+    padding: 16px 28px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 18px;
+    font-weight: 900;
+    color: var(--vb-green);
+    letter-spacing: 1.5px;
+    margin: 14px 0;
+    word-break: break-all;
+    box-shadow: 0 0 24px rgba(34,197,94,.15);
+  }
+  .success-msg {
+    color: var(--vb-muted);
+    font-size: 14px;
+    line-height: 1.6;
+    margin: 16px 0;
+  }
+
+  /* ===== LEVEL PILLS ===== */
+  .level-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 100px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+  }
+  .lvl-beginner { color: #4ade80; background: rgba(34,197,94,.15); border: 1px solid rgba(34,197,94,.4); }
+  .lvl-intermediate { color: #fbbf24; background: rgba(245,158,11,.15); border: 1px solid rgba(245,158,11,.4); }
+  .lvl-advanced { color: #22d3ee; background: rgba(34,211,238,.15); border: 1px solid rgba(34,211,238,.4); }
+  .lvl-expert { color: #f472b6; background: rgba(244,114,182,.15); border: 1px solid rgba(244,114,182,.4); }
+  .lvl-pro { color: #a78bfa; background: rgba(167,139,250,.15); border: 1px solid rgba(167,139,250,.4); }
+
+  /* ===== DRAFT BADGE ===== */
+  .draft-badge {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    background: rgba(34,211,238,.95);
+    color: #0a0a0d;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    padding: 10px 18px;
+    border-radius: 8px;
+    box-shadow: 0 6px 24px rgba(34,211,238,.4);
+    z-index: 100;
+    display: none;
+    align-items: center;
+    gap: 6px;
+  }
+  .draft-badge.show { display: flex; }
+
+  /* ===== SECTION STEP INDICATORS ===== */
+  .step-badge {
+    position: absolute;
+    top: 20px;
+    right: 22px;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 900;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: rgba(255,122,47,.6);
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 640px) {
+    .row { grid-template-columns: 1fr; }
+    .card-body { padding: 20px 18px 22px; }
+    .card-header { padding: 20px 18px 14px; }
+    .reg-wrap { padding: 20px 12px 60px; }
+    .reg-head { padding: 24px 0 20px; }
+    .tourn-icon { width: 42px; height: 42px; font-size: 18px; }
+  }
 </style>
 </head>
 <body>
 
 <div class="reg-wrap">
   <div class="reg-head">
-    <div class="reg-eyebrow">🏐 Individual Player</div>
+    <div class="reg-eyebrow">Individual Player</div>
     <h1 class="reg-title">Player <span class="accent">Registration</span></h1>
-    <p class="reg-sub">Register individually. Admin will verify and assign you to a team.</p>
+    <p class="reg-sub">Register to join the volleyball draft. Admin will verify your profile and assign you to a team.</p>
   </div>
 
   <div id="alertBox"></div>
+
   <div id="tournBox" class="tourn-card" style="display:none;">
-    <div class="tourn-name" id="tournName">—</div>
-    <div class="tourn-meta" id="tournMeta">—</div>
+    <div class="tourn-icon">🏐</div>
+    <div class="tourn-info">
+      <div class="tourn-name" id="tournName">—</div>
+      <div class="tourn-meta" id="tournMeta">—</div>
+    </div>
   </div>
 
-  <div class="card" id="formCard">
-    <h2 class="card-title">Your Details</h2>
-    <form id="playerForm" novalidate>
+  <div id="formCard">
 
-      <!-- PROFILE PHOTO (was ID card) -->
-      <div class="field">
-        <label>Profile Photo <span class="req">*</span></label>
-        <div class="upload" id="photoBox">
-          <input type="file" id="photoInput" accept="image/jpeg,image/png,image/webp">
-          <img id="photoPreview" class="photo-preview" alt="Profile preview">
-          <div class="upload-ico">📸</div>
-          <div class="upload-txt" id="photoTxt">Tap to upload your profile photo</div>
-          <div class="upload-hint">JPG / PNG / WebP · max 3 MB · Face should be clearly visible</div>
+    <!-- STEP 1: NAME (FIRST — most important) -->
+    <div class="card">
+      <div class="card-header">
+        <div class="icon">👤</div>
+        <div class="card-header-text">
+          <h2 class="card-title">Your Identity</h2>
+          <p class="card-subtitle">Who are you on the court?</p>
         </div>
+        <div class="step-badge">STEP 1</div>
       </div>
+      <div class="card-body">
+        <form id="playerForm" novalidate>
 
-      <div class="field">
-        <label>Full Name <span class="req">*</span></label>
-        <input type="text" id="fullName" required autocomplete="name">
-      </div>
-      <div class="row">
-        <div class="field">
-          <label>IGN (In-Game Name) <span class="req">*</span></label>
-          <input type="text" id="ign" required>
-        </div>
-        <div class="field">
-          <label>Position</label>
-          <select id="position">
-            <option value="Any">Any / Flexible</option>
-            <option value="Setter">Setter</option>
-            <option value="Outside Hitter">Outside Hitter</option>
-            <option value="Middle Blocker">Middle Blocker</option>
-            <option value="Opposite">Opposite</option>
-            <option value="Libero">Libero</option>
-          </select>
-        </div>
-      </div>
+          <div class="field">
+            <label>Full Name <span class="req">*</span></label>
+            <input type="text" id="fullName" required autocomplete="name" placeholder="e.g. Piyush Kumar">
+          </div>
 
-      <div class="field">
-        <label>Skill Level <span class="req">*</span></label>
-        <select id="level" required>
-          <option value="">— Select your skill level —</option>
-          <option value="Beginner">Beginner — New to the game</option>
-          <option value="Intermediate">Intermediate — Play regularly</option>
-          <option value="Advanced">Advanced — Competitive experience</option>
-          <option value="Expert">Expert — Tournament level</option>
-          <option value="Pro">Pro — Professional / sponsored</option>
-        </select>
-        <div class="upload-hint">Admin uses this to balance teams during the draft.</div>
-      </div>
+          <div class="row">
+            <div class="field">
+              <label>IGN (In-Game Name) <span class="req">*</span></label>
+              <input type="text" id="ign" required placeholder="e.g. SpikeKing">
+            </div>
+            <div class="field">
+              <label>Position</label>
+              <select id="position">
+                <option value="Any">Any / Flexible</option>
+                <option value="Setter">Setter</option>
+                <option value="Outside Hitter">Outside Hitter</option>
+                <option value="Middle Blocker">Middle Blocker</option>
+                <option value="Opposite">Opposite</option>
+                <option value="Libero">Libero</option>
+              </select>
+            </div>
+          </div>
 
-      <div class="row">
-        <div class="field">
-          <label>Email <span class="req">*</span></label>
-          <input type="email" id="email" required autocomplete="email">
+          <div class="field">
+            <label>Skill Level <span class="req">*</span></label>
+            <select id="level" required>
+              <option value="">— Select your skill level —</option>
+              <option value="Beginner">Beginner — New to the game</option>
+              <option value="Intermediate">Intermediate — Play regularly</option>
+              <option value="Advanced">Advanced — Competitive experience</option>
+              <option value="Expert">Expert — Tournament level</option>
+              <option value="Pro">Pro — Professional / sponsored</option>
+            </select>
+            <div class="field-hint">💡 Admin uses this to balance teams during the auction.</div>
+          </div>
+
+      </div>
+    </div>
+
+    <!-- STEP 2: PHOTO (BELOW name — as requested) -->
+    <div class="card">
+      <div class="card-header">
+        <div class="icon">📸</div>
+        <div class="card-header-text">
+          <h2 class="card-title">Your Photo</h2>
+          <p class="card-subtitle">Shown on the auction card</p>
         </div>
+        <div class="step-badge">STEP 2</div>
+      </div>
+      <div class="card-body">
         <div class="field">
-          <label>Phone <span class="req">*</span></label>
-          <input type="tel" id="phone" required maxlength="10" autocomplete="tel">
+          <label>Profile Photo <span class="req">*</span></label>
+          <div class="upload" id="photoBox">
+            <input type="file" id="photoInput" accept="image/jpeg,image/png,image/webp">
+            <img id="photoPreview" class="photo-preview" alt="Profile preview">
+            <div class="upload-ico">📸</div>
+            <div class="upload-txt" id="photoTxt">Tap to upload your profile photo</div>
+            <div class="upload-hint">JPG · PNG · WebP — max 3 MB · Face should be clearly visible</div>
+          </div>
         </div>
       </div>
-      <div class="row">
+    </div>
+
+    <!-- STEP 3: CONTACT -->
+    <div class="card">
+      <div class="card-header">
+        <div class="icon">📞</div>
+        <div class="card-header-text">
+          <h2 class="card-title">Contact Details</h2>
+          <p class="card-subtitle">For team assignment notifications</p>
+        </div>
+        <div class="step-badge">STEP 3</div>
+      </div>
+      <div class="card-body">
+        <div class="row">
+          <div class="field">
+            <label>Email <span class="req">*</span></label>
+            <input type="email" id="email" required autocomplete="email" placeholder="you@college.edu">
+          </div>
+          <div class="field">
+            <label>Phone <span class="req">*</span></label>
+            <input type="tel" id="phone" required maxlength="10" autocomplete="tel" placeholder="10-digit number">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 4: COLLEGE INFO -->
+    <div class="card">
+      <div class="card-header">
+        <div class="icon">🎓</div>
+        <div class="card-header-text">
+          <h2 class="card-title">College Information</h2>
+          <p class="card-subtitle">Helps us suggest balanced teammates</p>
+        </div>
+        <div class="step-badge">STEP 4</div>
+      </div>
+      <div class="card-body">
         <div class="field">
           <label>College Name</label>
           <input type="text" id="collegeName" placeholder="e.g. BCE Bakhtiyarpur">
         </div>
-        <div class="field">
-          <label>Roll Number</label>
-          <input type="text" id="rollNumber" placeholder="Optional">
-        </div>
-      </div>
-      <div class="row">
-        <div class="field">
-          <label>Branch</label>
-          <input type="text" id="branch" placeholder="e.g. CSE">
+        <div class="row">
+          <div class="field">
+            <label>Roll Number</label>
+            <input type="text" id="rollNumber" placeholder="Optional">
+          </div>
+          <div class="field">
+            <label>Branch</label>
+            <input type="text" id="branch" placeholder="e.g. CSE">
+          </div>
         </div>
         <div class="field">
           <label>Year</label>
           <select id="year">
-            <option value="">—</option>
+            <option value="">— Select year —</option>
             <option value="1st">1st Year</option>
             <option value="2nd">2nd Year</option>
             <option value="3rd">3rd Year</option>
@@ -164,11 +694,22 @@ body{margin:0;font-family:'Rajdhani',sans-serif;background:#0a0a0d;color:#fff;mi
           </select>
         </div>
       </div>
+    </div>
 
-      <button type="submit" class="submit-btn" id="submitBtn">SUBMIT REGISTRATION →</button>
+    <!-- SUBMIT -->
+    <div style="margin-top: 28px;">
+      <button type="submit" form="playerForm" class="submit-btn" id="submitBtn">
+        🏐 SUBMIT REGISTRATION →
+      </button>
+      <div class="field-hint" style="text-align:center;margin-top:14px;font-size:12px;">
+        By submitting, you agree to be contacted about team assignment and bidding.
+      </div>
+    </div>
+
     </form>
   </div>
 
+  <!-- SUCCESS -->
   <div id="successBox" style="display:none;"></div>
 </div>
 
@@ -194,7 +735,7 @@ body{margin:0;font-family:'Rajdhani',sans-serif;background:#0a0a0d;color:#fff;mi
     window.scrollTo({top:0, behavior:'smooth'});
   }
 
-  /* ============ DRAFT: localStorage save/load/clear ============ */
+  /* ============ DRAFT SAVE / LOAD / CLEAR ============ */
   function saveDraft() {
     clearTimeout(draftSaveTimer);
     draftSaveTimer = setTimeout(() => {
@@ -225,9 +766,7 @@ body{margin:0;font-family:'Rajdhani',sans-serif;background:#0a0a0d;color:#fff;mi
       if (!raw) return false;
       const d = JSON.parse(raw);
       if (!d || !d.ts) return false;
-      // Only restore if draft is for the same tournament OR has no tid
       if (d.tid && d.tid !== tidResolved) return false;
-      // Only restore if draft is < 24h old
       if (Date.now() - d.ts > 24 * 3600 * 1000) return false;
 
       if (d.fullName) $('fullName').value = d.fullName;
@@ -246,9 +785,7 @@ body{margin:0;font-family:'Rajdhani',sans-serif;background:#0a0a0d;color:#fff;mi
     } catch(e) { return false; }
   }
 
-  function clearDraft() {
-    try { localStorage.removeItem(DRAFT_KEY); } catch(e) {}
-  }
+  function clearDraft() { try { localStorage.removeItem(DRAFT_KEY); } catch(e) {} }
 
   function showDraftBadge() {
     const b = $('draftBadge');
@@ -256,22 +793,19 @@ body{margin:0;font-family:'Rajdhani',sans-serif;background:#0a0a0d;color:#fff;mi
     setTimeout(() => b.classList.remove('show'), 1200);
   }
 
-  /* Save draft on every input */
   ['fullName','ign','position','level','email','phone','collegeName','rollNumber','branch','year'].forEach(id => {
     const el = $(id);
     if (el) el.addEventListener('input', saveDraft);
     if (el) el.addEventListener('change', saveDraft);
   });
 
-  /* ============ MY PLAYERS: localStorage list of own submissions ============ */
+  /* ============ MY PLAYERS LIST ============ */
   function saveMyPlayer(entry) {
     try {
       const raw = localStorage.getItem(MY_PLAYERS_KEY) || '[]';
       const list = JSON.parse(raw);
       list.push(entry);
-      // keep only last 20
-      const trimmed = list.slice(-20);
-      localStorage.setItem(MY_PLAYERS_KEY, JSON.stringify(trimmed));
+      localStorage.setItem(MY_PLAYERS_KEY, JSON.stringify(list.slice(-20)));
     } catch(e) {}
   }
 
@@ -285,35 +819,41 @@ body{margin:0;font-family:'Rajdhani',sans-serif;background:#0a0a0d;color:#fff;mi
   }
   async function apiPost(action, body) {
     const payload = Object.assign({action}, body);
-    const r = await fetch(API_URL, { method:'POST', body: JSON.stringify(payload), headers:{'Content-Type':'text/plain;charset=utf-8'} });
+    const r = await fetch(API_URL, {
+      method:'POST',
+      body: JSON.stringify(payload),
+      headers:{'Content-Type':'text/plain;charset=utf-8'}
+    });
     const text = await r.text();
     if (!r.ok) throw new Error('HTTP ' + r.status);
     try { return JSON.parse(text); } catch(e) { throw new Error('Non-JSON: ' + text.slice(0,200)); }
   }
 
+  /* ============ TOURNAMENT LOAD ============ */
   async function loadTournament() {
     const urlParams = new URLSearchParams(location.search);
     tidResolved = urlParams.get('tid') || '';
     gameIdResolved = urlParams.get('gameId') || '';
 
     if (!tidResolved) {
-      alertMsg('error', '❌ No tournament selected. Click a tournament from the volleyball page.');
+      alertMsg('error', '❌ No tournament selected. Please open this page from a tournament.');
       $('submitBtn').disabled = true;
       return;
     }
     try {
       const res = await apiGet('getTournament', {id: tidResolved});
       if (res && res.success && res.data) {
-        $('tournBox').style.display = 'block';
-        $('tournName').textContent = '🏐 ' + (res.data.Name || 'Tournament');
-        const start = res.data.TournamentStartAt ? new Date(res.data.TournamentStartAt).toLocaleDateString('en-IN') : 'TBA';
-        $('tournMeta').textContent = 'Starts: ' + start;
+        $('tournBox').style.display = 'flex';
+        $('tournName').textContent = res.data.Name || 'Tournament';
+        const start = res.data.TournamentStartAt
+          ? new Date(res.data.TournamentStartAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })
+          : 'TBA';
+        $('tournMeta').textContent = 'Starts: ' + start + (res.data.Status ? '  ·  ' + res.data.Status : '');
         if (res.data.GameID) gameIdResolved = String(res.data.GameID);
       }
     } catch(e) { log('Tournament fetch failed:', e); }
     if (!gameIdResolved) gameIdResolved = 'VB';
 
-    /* Restore draft AFTER tid is resolved */
     loadDraft();
   }
 
@@ -322,8 +862,8 @@ body{margin:0;font-family:'Rajdhani',sans-serif;background:#0a0a0d;color:#fff;mi
   $('photoInput').addEventListener('change', e => {
     const f = e.target.files[0];
     if (!f) return;
-    if (f.size > 3*1024*1024) { alertMsg('error', 'Photo too large (max 3MB)'); e.target.value = ''; return; }
-    if (!/^image\/(jpeg|png|webp)$/i.test(f.type)) { alertMsg('error', 'Photo must be JPG, PNG, or WebP'); e.target.value = ''; return; }
+    if (f.size > 3 * 1024 * 1024) { alertMsg('error', '⚠️ Photo too large (max 3MB)'); e.target.value = ''; return; }
+    if (!/^image\/(jpeg|png|webp)$/i.test(f.type)) { alertMsg('error', '⚠️ Photo must be JPG, PNG, or WebP'); e.target.value = ''; return; }
     const reader = new FileReader();
     reader.onload = ev => {
       photoBase64 = ev.target.result.split(',')[1];
@@ -352,11 +892,26 @@ body{margin:0;font-family:'Rajdhani',sans-serif;background:#0a0a0d;color:#fff;mi
     const phone = $('phone').value.trim();
     const level = $('level').value;
 
-    if (!fullName || !ign || !email || !phone) { alertMsg('error', '❌ Please fill all required fields.'); btn.disabled=false; btn.textContent='SUBMIT REGISTRATION →'; return; }
-    if (!level) { alertMsg('error', '❌ Please select your skill level.'); btn.disabled=false; btn.textContent='SUBMIT REGISTRATION →'; return; }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { alertMsg('error', '❌ Please enter a valid email address.'); btn.disabled=false; btn.textContent='SUBMIT REGISTRATION →'; return; }
-    if (phone.length < 10) { alertMsg('error', '❌ Please enter a valid 10-digit phone number.'); btn.disabled=false; btn.textContent='SUBMIT REGISTRATION →'; return; }
-    if (!photoBase64) { alertMsg('error', '❌ Please upload your profile photo.'); btn.disabled=false; btn.textContent='SUBMIT REGISTRATION →'; return; }
+    if (!fullName || !ign || !email || !phone) {
+      alertMsg('error', '❌ Please fill all required fields.');
+      btn.disabled = false; btn.textContent = '🏐 SUBMIT REGISTRATION →'; return;
+    }
+    if (!level) {
+      alertMsg('error', '❌ Please select your skill level.');
+      btn.disabled = false; btn.textContent = '🏐 SUBMIT REGISTRATION →'; return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      alertMsg('error', '❌ Please enter a valid email address.');
+      btn.disabled = false; btn.textContent = '🏐 SUBMIT REGISTRATION →'; return;
+    }
+    if (phone.length < 10) {
+      alertMsg('error', '❌ Please enter a valid 10-digit phone number.');
+      btn.disabled = false; btn.textContent = '🏐 SUBMIT REGISTRATION →'; return;
+    }
+    if (!photoBase64) {
+      alertMsg('error', '❌ Please upload your profile photo.');
+      btn.disabled = false; btn.textContent = '🏐 SUBMIT REGISTRATION →'; return;
+    }
 
     const body = {
       TournamentID: tidResolved,
@@ -382,7 +937,6 @@ body{margin:0;font-family:'Rajdhani',sans-serif;background:#0a0a0d;color:#fff;mi
         const playerId = (res.data && res.data.PlayerID) || '(no ID)';
         const savedLevel = (res.data && res.data.Level) || level;
 
-        /* Save to my-players list */
         saveMyPlayer({
           ts: Date.now(),
           PlayerID: playerId,
@@ -393,7 +947,6 @@ body{margin:0;font-family:'Rajdhani',sans-serif;background:#0a0a0d;color:#fff;mi
           GameID: gameIdResolved
         });
 
-        /* Clear draft on success */
         clearDraft();
 
         $('formCard').style.display = 'none';
@@ -401,26 +954,29 @@ body{margin:0;font-family:'Rajdhani',sans-serif;background:#0a0a0d;color:#fff;mi
         $('successBox').style.display = 'block';
         $('successBox').innerHTML =
           '<div class="card success-box">' +
-            '<div class="success-ico">✅</div>' +
+            '<div class="success-ico">🏆</div>' +
             '<div class="success-title">Registration Submitted!</div>' +
-            '<p class="success-msg">Your Player ID:<br>Save this for future reference.</p>' +
+            '<p class="success-msg">Your Player ID — save this for reference:</p>' +
             '<div class="success-id">' + playerId + '</div>' +
             '<p class="success-msg" style="margin-top:10px">Skill Level: <span class="level-pill lvl-' + savedLevel.toLowerCase() + '">' + savedLevel + '</span></p>' +
-            '<p class="success-msg">Admin will verify your details and assign you to a team. You will receive a confirmation email with your team name and bidding amount.</p>' +
-            '<a href="index.html" class="submit-btn" style="display:inline-block;text-decoration:none;padding:14px 32px;width:auto">← Back to Home</a>' +
+            '<p class="success-msg">' +
+              'Admin will verify your profile and add you to the auction queue. ' +
+              'You will receive a confirmation email with your team name and bidding amount once assigned.' +
+            '</p>' +
+            '<a href="index.html" class="submit-btn" style="display:inline-block;text-decoration:none;padding:16px 36px;width:auto;margin-top:10px">← Back to Home</a>' +
           '</div>';
       } else {
         const errMsg = (res && res.message) || 'Registration failed.';
         let userMsg = errMsg;
         if (errMsg.toLowerCase().includes('already registered')) {
-          userMsg = '⚠️ This email is already registered for ' + gameIdResolved + '. Check your email for confirmation.';
+          userMsg = 'This email is already registered for ' + gameIdResolved + '. Check your email for confirmation.';
         }
         alertMsg('error', '❌ ' + userMsg);
-        btn.disabled = false; btn.textContent = 'SUBMIT REGISTRATION →';
+        btn.disabled = false; btn.textContent = '🏐 SUBMIT REGISTRATION →';
       }
     } catch(err) {
       alertMsg('error', '❌ Network error: ' + (err.message || 'Unknown'));
-      btn.disabled = false; btn.textContent = 'SUBMIT REGISTRATION →';
+      btn.disabled = false; btn.textContent = '🏐 SUBMIT REGISTRATION →';
     }
   });
 
