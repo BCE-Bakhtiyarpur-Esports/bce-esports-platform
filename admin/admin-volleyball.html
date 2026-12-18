@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Volleyball Admin — BCE Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/admin.css">
+<style>
+  /* ===== TABS ===== */
+  .vb-tabs{display:flex;gap:6px;margin-bottom:24px;border-bottom:1px solid var(--border);flex-wrap:wrap}
+  .vb-tab{padding:12px 20px;background:transparent;border:none;border-bottom:3px solid transparent;color:var(--text-muted);font-family:'Orbitron',sans-serif;font-weight:700;font-size:12px;letter-spacing:1px;text-transform:uppercase;cursor:pointer;transition:all .25s}
+  .vb-tab:hover{color:#fff}
+  .vb-tab.active{color:#f59e0b;border-bottom-color:#f59e0b}
+  .vb-tab-content{display:none}
+  .vb-tab-content.active{display:block}
+
+  /* ===== STATS ===== */
+  .vb-stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
+  .vb-stat-box{background:var(--bg-primary);border:1px solid var(--border);border-radius:8px;padding:16px;text-align:center}
+  .vb-stat-box .v{font-family:'Orbitron',sans-serif;font-weight:900;font-size:24px;color:#fff;line-height:1}
+  .vb-stat-box .l{font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:var(--text-muted);margin-top:4px;font-family:'Orbitron',sans-serif}
+  .vb-stat-box.accent .v{color:#f59e0b}
+
+  /* ===== TEAM CARDS ===== */
+  .vb-team-card{background:var(--bg-primary);border:1px solid var(--border);border-radius:10px;padding:16px;margin-bottom:12px}
+  .vb-team-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:10px}
+  .vb-team-name{font-family:'Orbitron',sans-serif;font-weight:900;color:#fff;font-size:15px}
+  .vb-team-tag{font-size:11px;color:#f59e0b;font-family:'Orbitron',sans-serif;margin-left:8px}
+  .vb-roster{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+  .vb-roster-item{background:var(--bg-card);border:1px solid var(--border);border-radius:6px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;font-size:12px}
+  .vb-roster-item .pname{color:#fff;font-weight:600;font-size:13px}
+  .vb-roster-item .pign{color:var(--text-muted);font-size:11px}
+  .vb-roster-item .ppos{color:#67e8f9;font-size:10px;font-family:'Orbitron',sans-serif;letter-spacing:.5px}
+  .vb-roster-item .pbid{color:#f59e0b;font-family:'Orbitron',sans-serif;font-size:11px;font-weight:700}
+
+  /* ===== SET ROWS ===== */
+  .set-row{display:flex;gap:12px;align-items:center;margin-bottom:10px;padding:10px;background:var(--bg-primary);border:1px solid var(--border);border-radius:6px}
+  .set-row label{font-family:'Orbitron',sans-serif;font-size:11px;color:var(--text-muted);min-width:60px}
+  .set-row input{width:80px;padding:8px;background:var(--bg-card);border:1px solid var(--border);color:#fff;border-radius:4px;text-align:center;font-family:'Orbitron',sans-serif;font-weight:700;font-size:14px}
+  .set-row .vs{color:#f59e0b;font-family:'Orbitron',sans-serif;font-size:12px}
+
+  /* ===== ACTION BUTTONS ===== */
+  .btn-approve{background:rgba(34,197,94,.15);color:#4ade80;border:1px solid rgba(34,197,94,.4)}
+  .btn-approve:hover{background:rgba(34,197,94,.25)}
+  .btn-reject{background:rgba(239,68,68,.15);color:#f87171;border:1px solid rgba(239,68,68,.4)}
+  .btn-reject:hover{background:rgba(239,68,68,.25)}
+  .btn-assign{background:rgba(245,158,11,.15);color:#fbbf24;border:1px solid rgba(245,158,11,.4)}
+  .btn-assign:hover{background:rgba(245,158,11,.25)}
+  .vb-select-player{width:16px;height:16px;accent-color:#f59e0b;cursor:pointer}
+  .vb-empty{text-align:center;padding:40px 20px;color:var(--text-muted);font-size:14px;line-height:1.7}
+
+  /* ===== MODAL ===== */
+  .modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;z-index:1000;padding:20px;overflow-y:auto}
+  .modal-bg.open{display:flex}
+  .modal-box{background:var(--bg-card);border:1px solid var(--border-bright);border-radius:14px;max-width:640px;width:100%;max-height:90vh;overflow-y:auto;padding:28px;position:relative;margin:auto}
+  .modal-title{font-family:'Orbitron',sans-serif;font-weight:900;font-size:17px;color:#fff;margin:0 0 20px;letter-spacing:.5px}
+  .modal-close{position:absolute;top:14px;right:14px;background:transparent;border:none;color:var(--text-muted);font-size:24px;cursor:pointer;padding:4px 10px;line-height:1}
+  .modal-close:hover{color:#fff}
+  .form-row{margin-bottom:14px}
+  .form-row label{font-size:11px;color:var(--text-muted);display:block;margin-bottom:6px;font-family:'Orbitron',sans-serif;letter-spacing:1px;text-transform:uppercase}
+  .form-row input,.form-row select{width:100%;padding:10px 12px;background:var(--bg-primary);border:1px solid var(--border);color:#fff;border-radius:6px;font-size:14px;font-family:'Rajdhani',sans-serif}
+  .form-row input:focus,.form-row select:focus{outline:none;border-color:#f59e0b;box-shadow:0 0 0 3px rgba(245,158,11,.15)}
+  .btn-full{width:100%;padding:14px;background:#f59e0b;border:none;color:#fff;border-radius:8px;font-family:'Orbitron',sans-serif;font-weight:900;font-size:12px;letter-spacing:1.5px;cursor:pointer;text-transform:uppercase;transition:.25s}
+  .btn-full:hover{background:#eab308;transform:translateY(-1px)}
+  .btn-full:disabled{opacity:.5;cursor:not-allowed;transform:none}
+
+  /* ===== MATCH CARD ===== */
+  .match-card{background:var(--bg-primary);border:1px solid var(--border);border-radius:10px;padding:16px;margin-bottom:12px}
+  .match-card.live{border-color:rgba(34,197,94,.5);background:linear-gradient(135deg,rgba(34,197,94,.06),var(--bg-primary))}
+  .match-vs-grid{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center;margin-top:12px}
+  .match-team{text-align:center;padding:10px;background:var(--bg-card);border:1px solid var(--border);border-radius:8px}
+  .match-team.winner{border-color:rgba(245,158,11,.5);background:linear-gradient(135deg,rgba(245,158,11,.08),var(--bg-card))}
+  .match-team-name{font-family:'Orbitron',sans-serif;font-weight:700;color:#fff;font-size:13px;margin-bottom:6px}
+  .match-team-score{font-family:'Orbitron',sans-serif;font-weight:900;font-size:20px;color:#f59e0b;line-height:1}
+  .match-team-score.loser{color:var(--text-muted)}
+  .match-vs{font-family:'Orbitron',sans-serif;font-size:11px;color:var(--text-muted);letter-spacing:1px}
+
+  /* ===== HEADER CONTROLS ===== */
+  .hdr-controls{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap}
+  .refresh-btn{padding:10px 16px;background:var(--bg-primary);border:1px solid var(--border);color:var(--text);border-radius:6px;font-family:'Orbitron',sans-serif;font-size:11px;letter-spacing:1px;cursor:pointer;text-transform:uppercase;transition:.2s}
+  .refresh-btn:hover{border-color:#f59e0b;color:#f59e0b}
+
+  @media(max-width:768px){
+    .vb-stat-row{grid-template-columns:repeat(2,1fr)}
+    .vb-roster{grid-template-columns:1fr}
+    .match-vs-grid{grid-template-columns:1fr;gap:8px}
+    .match-vs{text-align:center}
+  }
+</style>
+</head>
+<body>
+<div class="admin-shell">
+  <aside class="admin-sidebar" id="adminSidebar"></aside>
+  <div class="admin-main">
+    <header class="admin-topbar" id="adminTopbar"></header>
+    <main class="admin-content">
+
+      <div class="page-header" style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:16px">
+        <div>
+          <h1>🏐 Volleyball Admin</h1>
+          <p>Manage players, teams, matches &amp; standings — all from this single page.</p>
+        </div>
+        <div class="hdr-controls">
+          <button class="refresh-btn" onclick="refreshAllData()" title="Reload from server">🔄 Refresh</button>
+          <div>
+            <label style="font-size:11px;color:var(--text-muted);font-family:'Orbitron',sans-serif;letter-spacing:1px;text-transform:uppercase;display:block;margin-bottom:6px">Tournament</label>
+            <select id="tournSelect" style="padding:10px 14px;background:var(--bg-primary);border:1px solid var(--border);color:#fff;border-radius:6px;font-family:'Rajdhani',sans-serif;font-size:14px;min-width:280px;cursor:pointer">
+              <option value="">Loading tournaments...</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="vb-tabs">
+        <button class="vb-tab active" data-tab="players">👥 Players</button>
+        <button class="vb-tab" data-tab="teams">🏐 Teams</button>
+        <button class="vb-tab" data-tab="matches">🎯 Matches</button>
+        <button class="vb-tab" data-tab="standings">🏆 Standings</button>
+      </div>
+
+      <!-- ===== PLAYERS TAB ===== -->
+      <div class="vb-tab-content active" data-content="players">
+        <div class="vb-stat-row">
+          <div class="vb-stat-box"><div class="v" id="statPending">0</div><div class="l">Pending</div></div>
+          <div class="vb-stat-box"><div class="v" id="statVerified">0</div><div class="l">Verified</div></div>
+          <div class="vb-stat-box accent"><div class="v" id="statAssigned">0</div><div class="l">Assigned</div></div>
+          <div class="vb-stat-box"><div class="v" id="statTotal">0</div><div class="l">Total</div></div>
+        </div>
+
+        <div style="margin-bottom:16px;display:flex;gap:12px;flex-wrap:wrap">
+          <select id="statusFilter" style="padding:8px 12px;background:var(--bg-primary);border:1px solid var(--border);color:#fff;border-radius:6px;font-size:13px;min-width:140px;cursor:pointer">
+            <option value="all">All Status</option>
+            <option value="pending">Pending</option>
+            <option value="verified">Verified (Ready for Team)</option>
+            <option value="assigned">Assigned</option>
+            <option value="rejected">Rejected</option>
+          </select>
+          <input type="text" id="searchBox" placeholder="Search name / IGN / email / player ID..." style="flex:1;min-width:200px;padding:8px 12px;background:var(--bg-primary);border:1px solid var(--border);color:#fff;border-radius:6px;font-size:13px">
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th style="width:36px"><input type="checkbox" id="selectAll" class="vb-select-player" title="Select all verified"></th>
+                <th>Player</th>
+                <th>Contact</th>
+                <th>Position</th>
+                <th>Team</th>
+                <th>Bid</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="playersBody">
+              <tr><td colspan="8" class="vb-empty">Loading players...</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div id="createTeamBar" style="display:none;margin-top:16px;padding:16px;background:var(--bg-primary);border:1px solid #f59e0b;border-radius:10px">
+          <div style="font-family:'Orbitron',sans-serif;font-weight:700;font-size:13px;color:#f59e0b;margin-bottom:12px;letter-spacing:1px;text-transform:uppercase">
+            🏐 Create New Team (<span id="selectedCount">0</span> players selected)
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end">
+            <div style="flex:1;min-width:160px">
+              <label style="font-size:10px;color:var(--text-muted);display:block;margin-bottom:4px;font-family:'Orbitron',sans-serif;letter-spacing:.5px">Team Name *</label>
+              <input type="text" id="newTeamName" placeholder="e.g. Spikers" style="width:100%;padding:9px 12px;background:var(--bg-card);border:1px solid var(--border);color:#fff;border-radius:4px;font-size:13px">
+            </div>
+            <div style="min-width:90px">
+              <label style="font-size:10px;color:var(--text-muted);display:block;margin-bottom:4px;font-family:'Orbitron',sans-serif;letter-spacing:.5px">Tag</label>
+              <input type="text" id="newTeamTag" placeholder="SPK" maxlength="5" style="width:100%;padding:9px 12px;background:var(--bg-card);border:1px solid var(--border);color:#fff;border-radius:4px;font-size:13px;text-transform:uppercase">
+            </div>
+            <div style="min-width:120px">
+              <label style="font-size:10px;color:var(--text-muted);display:block;margin-bottom:4px;font-family:'Orbitron',sans-serif;letter-spacing:.5px">Bidding (₹)</label>
+              <input type="number" id="newTeamBid" placeholder="5000" value="0" style="width:100%;padding:9px 12px;background:var(--bg-card);border:1px solid var(--border);color:#fff;border-radius:4px;font-size:13px">
+            </div>
+            <button type="button" onclick="createTeamFromSelected()" style="padding:10px 20px;background:#f59e0b;border:none;color:#fff;border-radius:6px;font-family:'Orbitron',sans-serif;font-weight:700;font-size:11px;letter-spacing:1px;cursor:pointer;text-transform:uppercase;white-space:nowrap">✓ Create Team</button>
+            <button type="button" onclick="clearSelection()" style="padding:10px 16px;background:transparent;border:1px solid var(--border);color:var(--text-muted);border-radius:6px;font-family:'Orbitron',sans-serif;font-weight:700;font-size:11px;cursor:pointer;text-transform:uppercase">Cancel</button>
+          </div>
+          <div style="font-size:11px;color:var(--text-muted);margin-top:10px;line-height:1.5">
+            ℹ️ Select 4-8 verified players to form a team. Each selected player gets an automatic email with team name &amp; bidding amount. You can create as many teams as you like in the same tournament.
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== TEAMS TAB ===== -->
+      <div class="vb-tab-content" data-content="teams">
+        <div id="teamsContainer">
+          <div class="vb-empty">Select a tournament to view teams.</div>
+        </div>
+      </div>
+
+      <!-- ===== MATCHES TAB ===== -->
+      <div class="vb-tab-content" data-content="matches">
+        <div style="margin-bottom:20px;display:flex;gap:12px;flex-wrap:wrap;align-items:center">
+          <button onclick="openCreateMatch()" class="btn btn-primary" style="font-family:'Orbitron',sans-serif;font-size:12px;letter-spacing:1px">＋ Create Match</button>
+          <span style="font-size:12px;color:var(--text-muted)">Each match is played between 2 teams (standard volleyball)</span>
+        </div>
+        <div id="matchesContainer">
+          <div class="vb-empty">Select a tournament to view matches.</div>
+        </div>
+      </div>
+
+      <!-- ===== STANDINGS TAB ===== -->
+      <div class="vb-tab-content" data-content="standings">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Team</th>
+                <th>MP</th>
+                <th>W</th>
+                <th>L</th>
+                <th>Sets W/L</th>
+                <th>Points</th>
+              </tr>
+            </thead>
+            <tbody id="standingsBody">
+              <tr><td colspan="7" class="vb-empty">Select a tournament to view standings.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<!-- SHARED MODAL -->
+<div class="modal-bg" id="matchModal">
+  <div class="modal-box">
+    <button onclick="closeModal()" class="modal-close" aria-label="Close">×</button>
+    <h2 class="modal-title" id="modalTitle">Modal</h2>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<script src="assets/js/admin-api.js"></script>
+<script src="assets/js/admin-layout.js"></script>
+<script>
+(async function() {
+  const admin = await ADMIN_LAYOUT.init('Volleyball Admin');
+  if (!admin) return;
+
+  /* ---------- STATE ---------- */
+  let currentTourn = '';
+  let currentTournObj = null;
+  let allTournaments = [];
+  let vbGameIds = new Set();   // ← dynamically detected volleyball GameIDs
+  let allPlayers = [];
+  let allTeams = [];
+  let allMatches = [];
+  let selected = new Set();
+  let lastTotalFetched = 0;
+
+  /* ---------- HELPERS ---------- */
+  function esc(s) {
+    return String(s==null?'':s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  }
+  function formatDate(iso) {
+    if (!iso) return '—';
+    const d = new Date(iso);
+    return isNaN(d) ? '—' : d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
+  }
+  function formatDateTime(iso) {
+    if (!iso) return 'TBA';
+    const d = new Date(iso);
+    return isNaN(d) ? 'TBA' : d.toLocaleString('en-IN', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+  }
+  function toLocalDatetimeInput(iso) {
+    if (!iso) return '';
+    const d = new Date(iso);
+    if (isNaN(d)) return '';
+    const pad = n => String(n).padStart(2,'0');
+    return d.getFullYear() + '-' + pad(d.getMonth()+1) + '-' + pad(d.getDate()) + 'T' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+  }
+
+  /* ============================================================
+     LOAD TOURNAMENTS  — detects volleyball GameIDs dynamically
+     ============================================================ */
+  async function loadTournaments() {
+    try {
+      const [gamesRes, tournsRes] = await Promise.all([
+        ADMIN_API.get('getGames').catch(() => ({ success: true, data: [] })),
+        ADMIN_API.get('admin.getTournaments')
+      ]);
+      if (!tournsRes || tournsRes.success === false) {
+        throw new Error((tournsRes && tournsRes.message) || 'Failed to load tournaments');
+      }
+
+      /* --- Detect volleyball GameIDs --- */
+      vbGameIds = new Set();
+      (gamesRes.data || []).forEach(g => {
+        const name = String(g.Name || g.Code || g.GameID || '').toLowerCase();
+        if (name.includes('volley') || name === 'vb' || name === 'vball' || name === 'vbl') {
+          vbGameIds.add(String(g.GameID));
+        }
+      });
+
+      /* --- Filter tournaments --- */
+      const allT = tournsRes.data || [];
+      allTournaments = allT.filter(t => {
+        if (String(t.Status || '').toLowerCase() === 'archived') return false;
+        const gameId = String(t.GameID || '');
+        const name = String(t.Name || '').toLowerCase();
+        if (vbGameIds.has(gameId)) return true;
+        if (name.includes('volley')) {
+          if (gameId) vbGameIds.add(gameId);
+          return true;
+        }
+        return false;
+      });
+
+      /* --- Populate dropdown --- */
+      const sel = document.getElementById('tournSelect');
+      sel.innerHTML = '';
+      if (allTournaments.length === 0) {
+        sel.innerHTML = '<option value="">No volleyball tournaments found</option>';
+        return;
+      }
+      allTournaments.forEach(t => {
+        const opt = document.createElement('option');
+        opt.value = t.TournamentID;
+        opt.textContent = (t.Name || 'Untitled') + ' · ' + (t.Status || 'upcoming');
+        sel.appendChild(opt);
+      });
+
+      /* --- Auto-select first tournament --- */
+      currentTourn = allTournaments[0].TournamentID;
+      currentTournObj = allTournaments[0];
+      sel.value = currentTourn;
+    } catch (e) {
+      console.error('loadTournaments:', e);
+      document.getElementById('tournSelect').innerHTML = '<option value="">Error loading tournaments</option>';
+      throw e;
+    }
+  }
+
+  document.getElementById('tournSelect').addEventListener('change', async e => {
+    currentTourn = e.target.value;
+    currentTournObj = allTournaments.find(t => String(t.TournamentID) === String(currentTourn)) || null;
+    if (!currentTourn) {
+      clearTournamentData();
+      return;
+    }
+    await Promise.all([loadTeams(), loadMatches(), loadStandings()]);
+  });
+
+  function clearTournamentData() {
+    allTeams = []; allMatches = [];
+    document.getElementById('teamsContainer').innerHTML = '<div class="vb-empty">Select a tournament to view teams.</div>';
+    document.getElementById('matchesContainer').innerHTML = '<div class="vb-empty">Select a tournament to view matches.</div>';
+    document.getElementById('standingsBody').innerHTML = '<tr><td colspan="7" class="vb-empty">Select a tournament to view standings.</td></tr>';
+  }
+
+  /* ============================================================
+     LOAD PLAYERS  — FIXED: fetch all + client-side filter
+     ============================================================ */
+  async function loadPlayers() {
+    try {
+      /* Fetch ALL players (no gameId filter) — filter client-side */
+      const res = await ADMIN_API.get('admin.getIndividualPlayers');
+      if (!res || res.success === false) {
+        throw new Error((res && res.message) || 'Failed to load players');
+      }
+      let players = res.data || [];
+      lastTotalFetched = players.length;
+
+      /* Filter to volleyball GameIDs */
+      if (vbGameIds.size > 0) {
+        players = players.filter(p => vbGameIds.has(String(p.GameID || '')));
+      }
+
+      allPlayers = players;
+      updateStats();
+      renderPlayers();
+    } catch (e) {
+      console.error('loadPlayers:', e);
+      document.getElementById('playersBody').innerHTML =
+        '<tr><td colspan="8" class="vb-empty">⚠️ Failed to load players: ' + esc(e.message) + '</td></tr>';
+    }
+  }
+
+  function updateStats() {
+    document.getElementById('statPending').textContent  = allPlayers.filter(p => String(p.Status||'').toLowerCase() === 'pending').length;
+    document.getElementById('statVerified').textContent = allPlayers.filter(p => String(p.Status||'').toLowerCase() === 'verified').length;
+    document.getElementById('statAssigned').textContent = allPlayers.filter(p => String(p.Status||'').toLowerCase() === 'assigned').length;
+    document.getElementById('statTotal').textContent    = allPlayers.length;
+  }
+
+  function renderPlayers() {
+    const tbody = document.getElementById('playersBody');
+    const sF = document.getElementById('statusFilter').value;
+    const q = (document.getElementById('searchBox').value || '').toLowerCase().trim();
+
+    let list = allPlayers.filter(p => {
+      if (sF !== 'all' && String(p.Status||'').toLowerCase() !== sF) return false;
+      if (q) {
+        const hay = (String(p.FullName||'') + ' ' + String(p.IGN||'') + ' ' + String(p.Email||'') + ' ' + String(p.PlayerID||'')).toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+
+    if (list.length === 0) {
+      const debugInfo = allPlayers.length === 0
+        ? '<div style="font-size:11px;color:var(--text-muted);margin-top:12px;line-height:1.8;text-align:left;display:inline-block">' +
+            '<strong style="color:#fbbf24">Debug Info</strong><br>' +
+            'Total players fetched: <strong>' + lastTotalFetched + '</strong><br>' +
+            'Volleyball GameIDs detected: <strong>' + esc(Array.from(vbGameIds).join(', ') || '(none)') + '</strong><br>' +
+            'If this is 0 — no players have registered for volleyball yet.<br>' +
+            '→ <a href="player-register.html" style="color:#f59e0b;text-decoration:underline">Open Player Registration</a>' +
+          '</div>'
+        : '';
+      tbody.innerHTML = '<tr><td colspan="8" class="vb-empty">' +
+        (sF==='all' && !q ? 'No volleyball players registered yet.' : 'No players match the current filter.') +
+        debugInfo + '</td></tr>';
+      return;
+    }
+
+    tbody.innerHTML = list.map(p => {
+      const st = String(p.Status||'pending').toLowerCase();
+      const canSelect = st === 'verified' && !String(p.TeamID||'').trim();
+      const checked = selected.has(p.PlayerID) ? 'checked' : '';
+      return '<tr>' +
+        '<td>' + (canSelect ? '<input type="checkbox" class="vb-select-player player-cb" data-pid="'+esc(p.PlayerID)+'" '+checked+'>' : '') + '</td>' +
+        '<td><strong style="color:#fff">'+esc(p.FullName||'—')+'</strong><br><small style="color:var(--text-muted)">'+esc(p.IGN||'')+'</small></td>' +
+        '<td><div style="font-size:11px">'+esc(p.Email||'')+'</div><div style="font-size:11px;color:var(--text-muted)">'+esc(p.Phone||'')+'</div></td>' +
+        '<td>'+esc(p.Position||'Any')+'</td>' +
+        '<td>'+(p.TeamName ? '<span style="color:#67e8f9;font-weight:600">'+esc(p.TeamName)+'</span>' : '<span style="color:var(--text-muted)">—</span>')+'</td>' +
+        '<td>'+(Number(p.BiddingAmount) > 0 ? '<span style="color:#f59e0b;font-family:Orbitron,sans-serif">₹'+p.BiddingAmount+'</span>' : '—')+'</td>' +
+        '<td><span class="badge badge-'+st+'">'+st+'</span></td>' +
+        '<td><div style="display:flex;gap:6px;flex-wrap:wrap">' +
+          (st === 'pending' ?
+            '<button class="btn btn-sm btn-approve" onclick="verifyPlayer(\''+esc(p.PlayerID)+'\',\'verified\')">✓</button>' +
+            '<button class="btn btn-sm btn-reject" onclick="verifyPlayer(\''+esc(p.PlayerID)+'\',\'rejected\')">✕</button>' : '') +
+          (st === 'assigned' ?
+            '<button class="btn btn-sm btn-assign" onclick="unassignPlayer(\''+esc(p.PlayerID)+'\')">Unassign</button>' : '') +
+          (p.IDCardURL ? '<a href="'+esc(p.IDCardURL)+'" target="_blank" rel="noopener" class="btn btn-sm btn-outline" title="View ID">📷</a>' : '') +
+        '</div></td>' +
+      '</tr>';
+    }).join('');
+
+    document.querySelectorAll('.player-cb').forEach(cb => {
+      cb.addEventListener('change', () => {
+        if (cb.checked) selected.add(cb.dataset.pid);
+        else selected.delete(cb.dataset.pid);
+        updateCreateTeamBar();
+      });
+    });
+  }
+
+  window.verifyPlayer = async function(playerId, status) {
+    if (status === 'rejected' && !confirm('Reject this player?')) return;
+    try {
+      const res = await ADMIN_API.post('admin.verifyIndividualPlayer', { playerId, status });
+      if (res.success) await loadPlayers();
+      else alert(res.message || 'Error');
+    } catch(e) { alert('Error: ' + e.message); }
+  };
+
+  window.unassignPlayer = async function(playerId) {
+    if (!confirm('Remove this player from their team? They return to the verified pool.')) return;
+    try {
+      const res = await ADMIN_API.post('admin.unassignPlayer', { playerId });
+      if (res.success) await Promise.all([loadPlayers(), loadTeams()]);
+      else alert(res.message || 'Error');
+    } catch(e) { alert('Error: ' + e.message); }
+  };
+
+  function updateCreateTeamBar() {
+    const c = selected.size;
+    document.getElementById('selectedCount').textContent = c;
+    document.getElementById('createTeamBar').style.display = c > 0 ? 'block' : 'none';
+  }
+
+  window.clearSelection = function() {
+    selected.clear();
+    document.querySelectorAll('.player-cb').forEach(cb => cb.checked = false);
+    document.getElementById('selectAll').checked = false;
+    updateCreateTeamBar();
+  };
+
+  document.getElementById('selectAll').addEventListener('change', e => {
+    if (e.target.checked) {
+      document.querySelectorAll('.player-cb').forEach(cb => {
+        cb.checked = true;
+        selected.add(cb.dataset.pid);
+      });
+    } else {
+      document.querySelectorAll('.player-cb').forEach(cb => cb.checked = false);
+      selected.clear();
+    }
+    updateCreateTeamBar();
+  });
+
+  document.getElementById('statusFilter').addEventListener('change', renderPlayers);
+  document.getElementById('searchBox').addEventListener('input', renderPlayers);
+
+  /* ============================================================
+     CREATE TEAM
+     ============================================================ */
+  window.createTeamFromSelected = async function() {
+    if (!currentTourn) { alert('Select a tournament first'); return; }
+    if (selected.size === 0) { alert('Select at least 1 verified player'); return; }
+
+    const name = document.getElementById('newTeamName').value.trim();
+    const tag = document.getElementById('newTeamTag').value.trim().toUpperCase();
+    const bid = Number(document.getElementById('newTeamBid').value) || 0;
+    if (!name) { alert('Enter team name'); return; }
+
+    if (!confirm('Create team "' + name + '" with ' + selected.size + ' players?\n\nBidding amount: ₹' + bid + '\n\nAll selected players will receive an automatic email.')) return;
+
+    try {
+      const res = await ADMIN_API.post('admin.createTeam', {
+        data: { Name: name, Tag: tag, TournamentID: currentTourn },
+        playerIds: Array.from(selected),
+        biddingAmount: bid
+      });
+      if (res.success) {
+        alert('✓ Team created!\n\n' + res.data.AssignedCount + ' players assigned\n' + res.data.EmailsSent + ' emails sent');
+        document.getElementById('newTeamName').value = '';
+        document.getElementById('newTeamTag').value = '';
+        document.getElementById('newTeamBid').value = '0';
+        clearSelection();
+        await Promise.all([loadPlayers(), loadTeams()]);
+      } else {
+        alert('Error: ' + (res.message || 'Unknown'));
+      }
+    } catch(e) { alert('Network error: ' + e.message); }
+  };
+
+  /* ============================================================
+     TEAMS
+     ============================================================ */
+  async function loadTeams() {
+    if (!currentTourn) return;
+    try {
+      const res = await ADMIN_API.get('admin.getDraftTeams', { tournamentId: currentTourn });
+      allTeams = res.data || [];
+      renderTeams();
+    } catch(e) {
+      console.error('loadTeams:', e);
+      document.getElementById('teamsContainer').innerHTML = '<div class="vb-empty">⚠️ Error loading teams: ' + esc(e.message) + '</div>';
+    }
+  }
+
+  function renderTeams() {
+    const c = document.getElementById('teamsContainer');
+    if (allTeams.length === 0) {
+      c.innerHTML = '<div class="vb-empty">No teams yet. Verify players first, then select them from the <strong>Players</strong> tab and create a team.</div>';
+      return;
+    }
+
+    c.innerHTML = allTeams.map(t => {
+      const roster = t.Players || [];
+      return '<div class="vb-team-card">' +
+        '<div class="vb-team-head">' +
+          '<div>' +
+            '<span class="vb-team-name">'+esc(t.TeamName)+'</span>' +
+            (t.TeamTag ? '<span class="vb-team-tag">'+esc(t.TeamTag)+'</span>' : '') +
+            '<span style="margin-left:12px;color:var(--text-muted);font-size:11px">'+roster.length+' players · ₹'+(t.TotalBidding||0)+' total bidding</span>' +
+          '</div>' +
+          '<button class="btn btn-sm btn-reject" onclick="deleteTeam(\''+esc(t.TeamID)+'\',\''+esc(t.TeamName).replace(/'/g,'')+'\')">Delete Team</button>' +
+        '</div>' +
+        '<div class="vb-roster">' +
+          roster.map(p =>
+            '<div class="vb-roster-item">' +
+              '<div>' +
+                '<div class="pname">'+esc(p.FullName||'')+'</div>' +
+                '<div class="pign">'+esc(p.IGN||'')+'</div>' +
+              '</div>' +
+              '<div style="text-align:right">' +
+                '<div class="ppos">'+esc(p.Position||'Any')+'</div>' +
+                '<div class="pbid">₹'+(p.BiddingAmount||0)+'</div>' +
+              '</div>' +
+            '</div>'
+          ).join('') +
+        '</div>' +
+      '</div>';
+    }).join('');
+  }
+
+  window.deleteTeam = async function(teamId, name) {
+    if (!confirm('Delete team "' + name + '"? All players will be unassigned back to verified pool.')) return;
+    try {
+      const res = await ADMIN_API.post('admin.deleteTeam', { teamId });
+      if (res.success) await Promise.all([loadPlayers(), loadTeams()]);
+      else alert(res.message || 'Error');
+    } catch(e) { alert('Error: ' + e.message); }
+  };
+
+  /* ============================================================
+     MATCHES
+     ============================================================ */
+  async function loadMatches() {
+    if (!currentTourn) return;
+    try {
+      const res = await ADMIN_API.get('admin.getMatches', { tournamentId: currentTourn });
+      allMatches = res.data || [];
+
+      /* Fetch sets for completed matches (for card preview) */
+      const completed = allMatches.filter(m => String(m.Status||'').toLowerCase() === 'completed');
+      await Promise.all(completed.map(async m => {
+        try {
+          const r = await fetch(ADMIN_API.API_URL + '?action=getVolleyballMatchSets&matchId=' + encodeURIComponent(m.MatchID), {cache:'no-store'});
+          const j = await r.json();
+          m._sets = (j.success && j.data) ? j.data : [];
+        } catch(e) { m._sets = []; }
+      }));
+
+      renderMatches();
+    } catch(e) {
+      console.error('loadMatches:', e);
+      document.getElementById('matchesContainer').innerHTML = '<div class="vb-empty">⚠️ Error loading matches: ' + esc(e.message) + '</div>';
+    }
+  }
+
+  function renderMatches() {
+    const c = document.getElementById('matchesContainer');
+    if (allMatches.length === 0) {
+      c.innerHTML = '<div class="vb-empty">No matches yet. Click <strong>"Create Match"</strong> to schedule teams against each other.</div>';
+      return;
+    }
+
+    const order = { live: 0, upcoming: 1, completed: 2 };
+    const sorted = allMatches.slice().sort((a,b) => {
+      const sa = order[String(a.Status||'').toLowerCase()] ?? 9;
+      const sb = order[String(b.Status||'').toLowerCase()] ?? 9;
+      if (sa !== sb) return sa - sb;
+      return new Date(a.ScheduledAt||0) - new Date(b.ScheduledAt||0);
+    });
+
+    c.innerHTML = sorted.map(m => {
+      const teams = m.Teams || [];
+      const t1 = teams[0] || {}, t2 = teams[1] || {};
+      const st = String(m.Status || '').toLowerCase();
+      const isComplete = st === 'completed';
+      const sets = m._sets || [];
+
+      /* Compute set wins + winner */
+      let t1Sets = 0, t2Sets = 0, t1Pts = 0, t2Pts = 0;
+      sets.forEach(s => {
+        const a = Number(s.Team1Score)||0, b = Number(s.Team2Score)||0;
+        if (a > b) t1Sets++; else if (b > a) t2Sets++;
+        t1Pts += a; t2Pts += b;
+      });
+      const t1Win = isComplete && (t1Sets > t2Sets || (t1Sets === t2Sets && t1Pts > t2Pts));
+      const t2Win = isComplete && (t2Sets > t1Sets || (t1Sets === t2Sets && t2Pts > t1Pts));
+      const setsLine = sets.length
+        ? sets.map(s => s.Team1Score + '-' + s.Team2Score).join(' · ')
+        : '';
+
+      return '<div class="match-card'+(st==='live'?' live':'')+'">' +
+        '<div class="vb-team-head" style="margin-bottom:8px">' +
+          '<div>' +
+            '<span class="vb-team-name">'+esc(t1.TeamName||'TBD')+' <span style="color:#f59e0b">vs</span> '+esc(t2.TeamName||'TBD')+'</span>' +
+            '<div style="font-size:11px;color:var(--text-muted);margin-top:4px">' +
+              esc(m.Round || 'Match') +
+              (m.ScheduledAt ? ' · ' + formatDateTime(m.ScheduledAt) : ' · TBA') +
+            '</div>' +
+          '</div>' +
+          '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">' +
+            '<span class="badge badge-'+(st||'upcoming')+'">'+esc(m.Status||'upcoming')+'</span>' +
+            (teams.length >= 2 ?
+              '<button class="btn btn-sm btn-assign" onclick="openResultModal(\''+esc(m.MatchID)+'\')">'+(isComplete?'Edit':'Enter')+' Result</button>'
+              : '') +
+            '<button class="btn btn-sm btn-outline" onclick="openEditMatch(\''+esc(m.MatchID)+'\')">✎ Edit</button>' +
+            '<button class="btn btn-sm btn-reject" onclick="deleteMatch(\''+esc(m.MatchID)+'\')">Delete</button>' +
+          '</div>' +
+        '</div>' +
+        (isComplete && teams.length >= 2 ?
+          '<div class="match-vs-grid">' +
+            '<div class="match-team'+(t1Win?' winner':'')+'">' +
+              '<div class="match-team-name">'+esc(t1.TeamName||'—')+'</div>' +
+              '<div class="match-team-score'+(t2Win?' loser':'')+'">'+t1Sets+'</div>' +
+            '</div>' +
+            '<div class="match-vs">VS</div>' +
+            '<div class="match-team'+(t2Win?' winner':'')+'">' +
+              '<div class="match-team-name">'+esc(t2.TeamName||'—')+'</div>' +
+              '<div class="match-team-score'+(t1Win?' loser':'')+'">'+t2Sets+'</div>' +
+            '</div>' +
+          '</div>' +
+          (setsLine ? '<div style="text-align:center;font-size:11px;color:var(--text-muted);margin-top:8px;font-family:Orbitron,sans-serif;letter-spacing:.5px">SETS: '+esc(setsLine)+'</div>' : '')
+          : '') +
+      '</div>';
+    }).join('');
+  }
+
+  window.deleteMatch = async function(matchId) {
+    if (!confirm('Delete this match? All set scores and results will be removed.')) return;
+    try {
+      const res = await ADMIN_API.post('admin.deleteMatch', { matchId });
+      if (res.success) await Promise.all([loadMatches(), loadStandings()]);
+      else alert(res.message || 'Error');
+    } catch(e) { alert('Error: ' + e.message); }
+  };
+
+  /* ---------- CREATE MATCH ---------- */
+  window.openCreateMatch = function() {
+    if (!currentTourn) { alert('Select a tournament first'); return; }
+    if (allTeams.length < 2) {
+      alert('Need at least 2 teams to create a match.\n\nYou have ' + allTeams.length + ' team(s). Create more teams from the Players tab first.');
+      return;
+    }
+
+    document.getElementById('modalTitle').textContent = 'Create Volleyball Match';
+    const opts = allTeams.map(t =>
+      '<option value="'+esc(t.TeamID)+'">'+esc(t.TeamName)+(t.TeamTag ? ' ('+esc(t.TeamTag)+')' : '')+' — '+t.PlayerCount+' players</option>'
+    ).join('');
+
+    document.getElementById('modalBody').innerHTML =
+      '<div class="form-row"><label>Round / Stage *</label><input type="text" id="mRound" placeholder="e.g. League Match 1, Semi Final, Final"></div>' +
+      '<div class="form-row"><label>Date &amp; Time</label><input type="datetime-local" id="mDate"></div>' +
+      '<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px">' +
+        '<div class="form-row"><label>Team 1 *</label><select id="mT1"><option value="">— Select Team —</option>'+opts+'</select></div>' +
+        '<div class="form-row"><label>Team 2 *</label><select id="mT2"><option value="">— Select Team —</option>'+opts+'</select></div>' +
+      '</div>' +
+      '<div style="font-size:11px;color:var(--text-muted);margin-bottom:14px">Each volleyball match is 2 teams. For round-robin with 3+ teams, create multiple matches.</div>' +
+      '<button onclick="saveMatch()" class="btn-full" id="saveMatchBtn">Create Match</button>';
+    document.getElementById('matchModal').classList.add('open');
+  };
+
+  window.saveMatch = async function() {
+    const round = document.getElementById('mRound').value.trim();
+    const date = document.getElementById('mDate').value;
+    const t1 = document.getElementById('mT1').value;
+    const t2 = document.getElementById('mT2').value;
+
+    if (!round || !t1 || !t2) { alert('Fill all required fields'); return; }
+    if (t1 === t2) { alert('Pick two different teams'); return; }
+
+    const btn = document.getElementById('saveMatchBtn');
+    btn.disabled = true; btn.textContent = 'Creating...';
+
+    const team1 = allTeams.find(x => String(x.TeamID) === String(t1));
+    const team2 = allTeams.find(x => String(x.TeamID) === String(t2));
+
+    try {
+      const res = await ADMIN_API.post('admin.createMatch', {
+        data: {
+          TournamentID: currentTourn,
+          Round: round,
+          Stage: 'League',
+          Format: 'Volleyball',
+          Map: '',
+          ScheduledAt: date ? new Date(date).toISOString() : '',
+          Status: 'upcoming'
+        },
+        teams: [
+          { TeamID: t1, TeamName: team1.TeamName||'', TeamTag: team1.TeamTag||'' },
+          { TeamID: t2, TeamName: team2.TeamName||'', TeamTag: team2.TeamTag||'' }
+        ]
+      });
+      if (res.success) { closeModal(); await loadMatches(); }
+      else { alert(res.message || 'Failed to create match'); btn.disabled = false; btn.textContent = 'Create Match'; }
+    } catch(e) { alert('Error: ' + e.message); btn.disabled = false; btn.textContent = 'Create Match'; }
+  };
+
+  /* ---------- EDIT MATCH (schedule / round / status) ---------- */
+  window.openEditMatch = function(matchId) {
+    const m = allMatches.find(x => String(x.MatchID) === String(matchId));
+    if (!m) return;
+
+    document.getElementById('modalTitle').textContent = 'Edit Match';
+    document.getElementById('modalBody').innerHTML =
+      '<div class="form-row"><label>Round / Stage</label><input type="text" id="eRound" value="'+esc(m.Round||'')+'"></div>' +
+      '<div class="form-row"><label>Date &amp; Time</label><input type="datetime-local" id="eDate" value="'+toLocalDatetimeInput(m.ScheduledAt)+'"></div>' +
+      '<div class="form-row"><label>Status</label><select id="eStatus">' +
+        ['upcoming','live','completed'].map(s =>
+          '<option value="'+s+'"'+(String(m.Status||'').toLowerCase()===s?' selected':'')+'>'+s.charAt(0).toUpperCase()+s.slice(1)+'</option>'
+        ).join('') +
+      '</select></div>' +
+      '<button onclick="saveEditMatch(\''+esc(matchId)+'\')" class="btn-full" id="saveEditBtn">Save Changes</button>';
+    document.getElementById('matchModal').classList.add('open');
+  };
+
+  window.saveEditMatch = async function(matchId) {
+    const round = document.getElementById('eRound').value.trim();
+    const date = document.getElementById('eDate').value;
+    const status = document.getElementById('eStatus').value;
+
+    const btn = document.getElementById('saveEditBtn');
+    btn.disabled = true; btn.textContent = 'Saving...';
+
+    try {
+      const res = await ADMIN_API.post('admin.updateMatch', {
+        data: {
+          MatchID: matchId,
+          Round: round,
+          ScheduledAt: date ? new Date(date).toISOString() : '',
+          Status: status
+        }
+      });
+      if (res.success) { closeModal(); await loadMatches(); }
+      else { alert(res.message || 'Failed'); btn.disabled = false; btn.textContent = 'Save Changes'; }
+    } catch(e) { alert('Error: ' + e.message); btn.disabled = false; btn.textContent = 'Save Changes'; }
+  };
+
+  /* ---------- RESULT MODAL (SET SCORES) ---------- */
+  window.openResultModal = async function(matchId) {
+    const match = allMatches.find(m => String(m.MatchID) === String(matchId));
+    if (!match) return;
+    const teams = match.Teams || [];
+    if (teams.length < 2) { alert('Match needs 2 teams'); return; }
+    const t1 = teams[0], t2 = teams[1];
+
+    let sets = match._sets || [];
+    if (sets.length === 0) {
+      try {
+        const r = await fetch(ADMIN_API.API_URL + '?action=getVolleyballMatchSets&matchId=' + encodeURIComponent(matchId), {cache:'no-store'});
+        const j = await r.json();
+        if (j.success) sets = j.data || [];
+      } catch(e) { console.error('getSets:', e); }
+    }
+
+    document.getElementById('modalTitle').textContent = 'Enter Set Scores';
+    const numSets = Math.max(3, sets.length || 3);
+
+    const html =
+      '<div style="background:var(--bg-primary);border:1px solid var(--border);border-radius:8px;padding:14px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center;font-family:\'Orbitron\',sans-serif;font-size:13px;color:#fff;font-weight:700">' +
+        '<div>'+esc(t1.TeamName)+'</div>' +
+        '<div style="color:#f59e0b">VS</div>' +
+        '<div>'+esc(t2.TeamName)+'</div>' +
+      '</div>' +
+      '<div class="form-row"><label>Number of Sets Played</label>' +
+        '<select id="numSets">' +
+          [3,4,5].map(n => '<option value="'+n+'"'+(n === numSets ? ' selected' : '')+'>Best of '+n+' sets</option>').join('') +
+        '</select>' +
+      '</div>' +
+      '<div id="setRows"></div>' +
+      '<button onclick="saveResult(\''+esc(matchId)+'\',\''+esc(t1.TeamID)+'\',\''+esc(t2.TeamID)+'\')" class="btn-full" id="saveResultBtn" style="margin-top:12px">Save Result</button>' +
+      '<div style="font-size:11px;color:var(--text-muted);margin-top:12px;line-height:1.6">' +
+        '<strong style="color:#fff">FIVB Points:</strong><br>' +
+        '• 3-0 or 3-1 win → 3 pts (loser: 0)<br>' +
+        '• 3-2 win → 2 pts (loser: 1)<br>' +
+        '• Best of 5: first to 3 sets wins the match' +
+      '</div>';
+
+    document.getElementById('modalBody').innerHTML = html;
+    document.getElementById('matchModal').classList.add('open');
+
+    function renderSets() {
+      const n = parseInt(document.getElementById('numSets').value, 10);
+      let s = '';
+      for (let i = 0; i < n; i++) {
+        const ex = sets[i] || {};
+        s += '<div class="set-row">' +
+          '<label>SET '+(i+1)+'</label>' +
+          '<input type="number" min="0" max="50" id="s1_'+i+'" value="'+(ex.Team1Score !== undefined ? ex.Team1Score : '')+'" placeholder="0">' +
+          '<span class="vs">—</span>' +
+          '<input type="number" min="0" max="50" id="s2_'+i+'" value="'+(ex.Team2Score !== undefined ? ex.Team2Score : '')+'" placeholder="0">' +
+        '</div>';
+      }
+      document.getElementById('setRows').innerHTML = s;
+    }
+    renderSets();
+    document.getElementById('numSets').addEventListener('change', renderSets);
+  };
+
+  window.saveResult = async function(matchId, t1Id, t2Id) {
+    const n = parseInt(document.getElementById('numSets').value, 10);
+    const sets = [];
+    for (let i = 0; i < n; i++) {
+      const s1 = document.getElementById('s1_'+i).value;
+      const s2 = document.getElementById('s2_'+i).value;
+      if (s1 === '' || s2 === '') { alert('Fill all set scores (or reduce the number of sets)'); return; }
+      const a = Number(s1), b = Number(s2);
+      if (isNaN(a) || isNaN(b) || a < 0 || b < 0) { alert('Invalid score in set ' + (i+1)); return; }
+      if (a === b) { alert('Set ' + (i+1) + ' cannot be a tie (' + a + '-' + b + ')'); return; }
+      sets.push({ team1Score: a, team2Score: b });
+    }
+
+    /* Winner validation */
+    let aWins = 0, bWins = 0;
+    sets.forEach(s => { if (s.team1Score > s.team2Score) aWins++; else bWins++; });
+    if (aWins === bWins) { alert('Match must have a clear winner! Currently tied ' + aWins + '-' + bWins); return; }
+    const needed = Math.ceil(n / 2);
+    if (aWins < needed && bWins < needed) {
+      alert('No team reached ' + needed + ' set wins in a best-of-' + n + ' match.');
+      return;
+    }
+
+    const btn = document.getElementById('saveResultBtn');
+    btn.disabled = true; btn.textContent = 'Saving...';
+
+    try {
+      const res = await ADMIN_API.post('admin.saveVolleyballResult', {
+        matchId: matchId,
+        tournamentId: currentTourn,
+        team1Id: t1Id,
+        team2Id: t2Id,
+        sets: sets
+      });
+      if (res.success) {
+        closeModal();
+        await Promise.all([loadMatches(), loadStandings()]);
+        alert('✓ Result saved! Standings have been recalculated.');
+      } else {
+        alert(res.message || 'Failed to save');
+        btn.disabled = false; btn.textContent = 'Save Result';
+      }
+    } catch(e) { alert('Error: ' + e.message); btn.disabled = false; btn.textContent = 'Save Result'; }
+  };
+
+  window.closeModal = function() {
+    document.getElementById('matchModal').classList.remove('open');
+  };
+
+  /* ============================================================
+     STANDINGS
+     ============================================================ */
+  async function loadStandings() {
+    if (!currentTourn) return;
+    try {
+      const res = await ADMIN_API.get('admin.getStandings', { tournamentId: currentTourn });
+      renderStandings(res.data || []);
+    } catch(e) {
+      console.error('loadStandings:', e);
+      document.getElementById('standingsBody').innerHTML = '<tr><td colspan="7" class="vb-empty">⚠️ Error: ' + esc(e.message) + '</td></tr>';
+    }
+  }
+
+  function renderStandings(rows) {
+    const tbody = document.getElementById('standingsBody');
+    if (!rows || rows.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="7" class="vb-empty">No standings yet. Complete some matches first.</td></tr>';
+      return;
+    }
+    const sorted = rows.slice().sort((a,b) => Number(a.Rank||999) - Number(b.Rank||999));
+    tbody.innerHTML = sorted.map(s => {
+      const r = Number(s.Rank)||0;
+      const color = r === 1 ? '#fbbf24' : r === 2 ? '#d1d5db' : r === 3 ? '#d97706' : '#fff';
+      return '<tr>' +
+        '<td><strong style="font-family:Orbitron,sans-serif;color:'+color+'">#'+(r||'—')+'</strong></td>' +
+        '<td><strong style="color:#fff">'+esc(s.TeamName||'—')+'</strong></td>' +
+        '<td>'+(s.MatchesPlayed||0)+'</td>' +
+        '<td style="color:#4ade80;font-family:Orbitron,sans-serif;font-weight:700">'+(s.Wins||0)+'</td>' +
+        '<td style="color:#f87171;font-family:Orbitron,sans-serif;font-weight:700">'+(s.Losses||0)+'</td>' +
+        '<td>'+(s.SetsWon||0)+' / '+(s.SetsLost||0)+'</td>' +
+        '<td><strong style="color:#f59e0b;font-family:Orbitron,sans-serif;font-size:15px">'+(s.Points||0)+'</strong></td>' +
+      '</tr>';
+    }).join('');
+  }
+
+  /* ============================================================
+     TAB SWITCHING
+     ============================================================ */
+  document.querySelectorAll('.vb-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.vb-tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.vb-tab-content').forEach(c => c.classList.remove('active'));
+      tab.classList.add('active');
+      const content = document.querySelector('.vb-tab-content[data-content="'+tab.dataset.tab+'"]');
+      if (content) content.classList.add('active');
+    });
+  });
+
+  /* ============================================================
+     REFRESH EVERYTHING
+     ============================================================ */
+  window.refreshAllData = async function() {
+    try {
+      await loadTournaments();   // re-detect volleyball gameIds + repopulate
+      await loadPlayers();       // refresh players list
+      if (currentTourn) {
+        await Promise.all([loadTeams(), loadMatches(), loadStandings()]);
+      }
+      /* Small visual feedback */
+      const btn = document.querySelector('.refresh-btn');
+      if (btn) {
+        const orig = btn.textContent;
+        btn.textContent = '✓ Refreshed';
+        setTimeout(() => { btn.textContent = orig; }, 1200);
+      }
+    } catch(e) {
+      alert('Refresh failed: ' + e.message);
+    }
+  };
+
+  /* ============================================================
+     INIT — proper sequence
+     ============================================================ */
+  async function init() {
+    try {
+      /* 1. Tournaments + games → detect volleyball GameIDs, auto-select first */
+      await loadTournaments();
+
+      /* 2. Load players (client-side filter using vbGameIds) */
+      await loadPlayers();
+
+      /* 3. If a tournament is auto-selected, load its data */
+      if (currentTourn) {
+        await Promise.all([loadTeams(), loadMatches(), loadStandings()]);
+      } else {
+        clearTournamentData();
+      }
+    } catch(e) {
+      console.error('Init error:', e);
+      document.getElementById('playersBody').innerHTML =
+        '<tr><td colspan="8" class="vb-empty">⚠️ Init error: ' + esc(e.message) + '</td></tr>';
+    }
+  }
+
+  await init();
+
+})();
+</script>
+</body>
+</html>
