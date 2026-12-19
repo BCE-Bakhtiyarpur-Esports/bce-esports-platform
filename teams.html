@@ -1,9 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Browse all BCE Esports teams — filter by game, search by name, and view full rosters.">
+    <meta name="description" content="Browse all BCE Esports teams — filter by game or tournament, search by name, and view full rosters.">
     <meta name="theme-color" content="#0a0a0a">
     <title>Teams — BCE Esports</title>
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23e10600'/%3E%3Ctext x='50%25' y='54%25' font-family='Arial Black,sans-serif' font-size='40' font-weight='900' fill='white' text-anchor='middle' dominant-baseline='middle'%3EB%3C/text%3E%3C/svg%3E">
@@ -23,19 +24,22 @@
         .page-hero-title .accent { color: var(--red); text-shadow: 0 0 40px var(--red-glow); }
         .page-hero-desc { color: var(--text-secondary); font-size: 17px; max-width: 600px; margin: 0 auto; }
 
-        .filter-bar { background: var(--bg-secondary); border-bottom: 1px solid var(--border); padding: 24px 0; position: sticky; top: 72px; z-index: 50; backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
-        .filter-inner { display: grid; grid-template-columns: 1fr auto; gap: 20px; align-items: center; }
-        .filter-search { position: relative; max-width: 400px; width: 100%; }
-        .filter-search input { width: 100%; font-size: 14px; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 12px 16px 12px 44px; color: #fff; transition: border-color var(--transition); }
+        .filter-bar { background: var(--bg-secondary); border-bottom: 1px solid var(--border); padding: 20px 0; position: sticky; top: 72px; z-index: 50; backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
+        .filter-inner { display: grid; grid-template-columns: 1fr 200px 240px; gap: 16px; align-items: center; }
+        .filter-search { position: relative; width: 100%; }
+        .filter-search input { width: 100%; font-size: 14px; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 12px 16px 12px 44px; color: #fff; transition: border-color var(--transition); font-family: var(--font-body); }
         .filter-search input::placeholder { color: var(--text-muted); }
         .filter-search input:focus { outline: none; border-color: var(--red); }
         .filter-search svg { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); width: 18px; height: 18px; color: var(--text-muted); pointer-events: none; }
-        .filter-select { font-size: 14px; font-weight: 600; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 12px 40px 12px 16px; color: #fff; cursor: pointer; appearance: none; -webkit-appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236b6b6b' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; transition: border-color var(--transition); min-width: 180px; }
+        .filter-select { font-size: 14px; font-weight: 600; background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 12px 40px 12px 16px; color: #fff; cursor: pointer; appearance: none; -webkit-appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236b6b6b' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; transition: border-color var(--transition); font-family: var(--font-body); width: 100%; }
         .filter-select:focus { outline: none; border-color: var(--red); }
 
         .count-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 32px; flex-wrap: wrap; gap: 12px; }
         .count-text { font-family: var(--font-display); font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--text-muted); }
         .count-text strong { color: var(--red); }
+        .reset-btn { background: none; border: 1px solid var(--border-bright); color: var(--text-secondary); padding: 6px 14px; border-radius: 4px; font-family: var(--font-display); font-size: 11px; letter-spacing: 1px; text-transform: uppercase; cursor: pointer; transition: all 0.2s; }
+        .reset-btn:hover { border-color: var(--red); color: #fff; }
+        .reset-btn.hidden { display: none; }
 
         .teams-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
         .team-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 32px 20px 24px; text-align: center; transition: all var(--transition); cursor: pointer; position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: center; }
@@ -44,9 +48,10 @@
         .team-card:hover::before { opacity: 1; }
         .team-logo { width: 84px; height: 84px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-family: var(--font-display); font-weight: 900; font-size: 28px; color: #fff; background: var(--team-gradient, linear-gradient(135deg, #e10600, #7a0400)); box-shadow: 0 8px 24px rgba(0,0,0,0.4); margin-bottom: 18px; letter-spacing: 1px; border: 3px solid var(--bg-primary); transition: transform var(--transition); }
         .team-card:hover .team-logo { transform: scale(1.05); }
-        .team-name { font-family: var(--font-display); font-weight: 700; font-size: 16px; letter-spacing: 0.5px; margin-bottom: 6px; line-height: 1.3; }
-        .team-tag { display: inline-block; font-family: var(--font-display); font-size: 10px; font-weight: 700; letter-spacing: 1.5px; color: var(--red); background: rgba(225,6,0,0.1); padding: 3px 10px; border-radius: 4px; margin-bottom: 16px; }
-        .team-meta-row { display: flex; justify-content: center; gap: 16px; font-size: 12px; color: var(--text-muted); padding-top: 14px; border-top: 1px solid var(--border); width: 100%; letter-spacing: 0.5px; }
+        .team-name { font-family: var(--font-display); font-weight: 700; font-size: 16px; letter-spacing: 0.5px; margin-bottom: 6px; line-height: 1.3; word-break: break-word; }
+        .team-tag { display: inline-block; font-family: var(--font-display); font-size: 10px; font-weight: 700; letter-spacing: 1.5px; color: var(--red); background: rgba(225,6,0,0.1); padding: 3px 10px; border-radius: 4px; margin-bottom: 12px; }
+        .team-tournament { font-size: 11px; color: var(--text-secondary); margin-bottom: 14px; padding: 5px 10px; background: rgba(255,255,255,0.03); border: 1px solid var(--border); border-radius: 4px; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; max-width: 100%; }
+        .team-meta-row { display: flex; justify-content: center; gap: 14px; font-size: 11px; color: var(--text-muted); padding-top: 14px; border-top: 1px solid var(--border); width: 100%; letter-spacing: 0.5px; flex-wrap: wrap; }
         .team-meta-row span { display: inline-flex; align-items: center; gap: 4px; }
         .team-meta-row strong { color: #fff; font-weight: 600; }
 
@@ -55,12 +60,15 @@
         .state-title { font-family: var(--font-display); font-weight: 700; font-size: 18px; letter-spacing: 1px; margin-bottom: 8px; }
         .state-desc { color: var(--text-secondary); font-size: 14px; margin-bottom: 24px; }
 
-        .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.85); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); z-index: 2000; display: none; align-items: center; justify-content: center; padding: 20px; animation: fadeIn 0.3s ease; }
+        .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.88); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); z-index: 2000; display: none; align-items: center; justify-content: center; padding: 20px; animation: fadeIn 0.3s ease; }
         .modal-backdrop.show { display: flex; }
         @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-        .modal { background: var(--bg-card); border: 1px solid var(--border-bright); border-radius: var(--radius-lg); max-width: 640px; width: 100%; max-height: 90vh; overflow-y: auto; position: relative; animation: slideUp 0.4s cubic-bezier(0.4,0,0.2,1); }
+        .modal { background: var(--bg-card); border: 1px solid var(--border-bright); border-radius: var(--radius-lg); max-width: 720px; width: 100%; max-height: 92vh; overflow-y: auto; position: relative; animation: slideUp 0.4s cubic-bezier(0.4,0,0.2,1); }
         @keyframes slideUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
-        .modal-close { position: absolute; top: 16px; right: 16px; width: 36px; height: 36px; border-radius: 50%; background: rgba(0,0,0,0.6); border: 1px solid var(--border-bright); display: flex; align-items: center; justify-content: center; color: #fff; transition: all var(--transition); z-index: 3; }
+        .modal::-webkit-scrollbar { width: 8px; }
+        .modal::-webkit-scrollbar-track { background: transparent; }
+        .modal::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); border-radius: 4px; }
+        .modal-close { position: absolute; top: 16px; right: 16px; width: 36px; height: 36px; border-radius: 50%; background: rgba(0,0,0,0.6); border: 1px solid var(--border-bright); display: flex; align-items: center; justify-content: center; color: #fff; transition: all var(--transition); z-index: 3; cursor: pointer; }
         .modal-close:hover { background: var(--red); border-color: var(--red); transform: rotate(90deg); }
         .modal-close svg { width: 18px; height: 18px; }
         .modal-hero { padding: 40px 32px 32px; text-align: center; background: radial-gradient(ellipse at top, var(--team-gradient, rgba(225,6,0,0.3)), transparent 70%), var(--bg-secondary); border-bottom: 1px solid var(--border); position: relative; overflow: hidden; }
@@ -69,15 +77,64 @@
         .modal-team-name { font-family: var(--font-display); font-weight: 900; font-size: clamp(22px, 4vw, 28px); letter-spacing: 0.5px; margin-bottom: 8px; text-transform: uppercase; position: relative; z-index: 2; }
         .modal-team-tag { display: inline-block; font-family: var(--font-display); font-size: 11px; font-weight: 700; letter-spacing: 2px; color: var(--red); background: rgba(225,6,0,0.15); padding: 5px 14px; border-radius: 4px; position: relative; z-index: 2; }
         .modal-game-badge { display: inline-block; font-family: var(--font-display); font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; background: rgba(0,0,0,0.6); border: 1px solid var(--border-bright); color: var(--text-secondary); padding: 5px 12px; border-radius: 4px; margin-left: 8px; position: relative; z-index: 2; }
-        .modal-body { padding: 32px; }
-        .modal-section-title { font-family: var(--font-display); font-weight: 700; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--red); margin-bottom: 16px; display: flex; align-items: center; gap: 10px; }
-        .modal-section-title::before { content: ''; width: 4px; height: 16px; background: var(--red); border-radius: 2px; }
-        .modal-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding: 20px; background: var(--bg-secondary); border: 1px solid var(--border); border-radius: var(--radius-md); margin-bottom: 24px; }
+        .modal-body { padding: 28px; }
+
+        .modal-section-title { font-family: var(--font-display); font-weight: 700; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--red); margin-bottom: 16px; display: flex; align-items: center; gap: 10px; justify-content: space-between; }
+        .modal-section-title::before { content: ''; width: 4px; height: 16px; background: var(--red); border-radius: 2px; margin-right: -6px; }
+        .modal-section-title > span:first-of-type { flex: 1; }
+        .section-count { font-family: var(--font-display); font-size: 11px; background: rgba(225,6,0,0.15); color: var(--red); padding: 2px 10px; border-radius: 10px; letter-spacing: 1px; }
+
+        .modal-tournament-card { background: linear-gradient(135deg, rgba(225,6,0,0.08), rgba(0,0,0,0.2)); border: 1px solid rgba(225,6,0,0.25); border-radius: var(--radius-md); padding: 16px 18px; margin-bottom: 24px; position: relative; overflow: hidden; }
+        .modal-tournament-card::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--red); }
+        .modal-tournament-label { font-family: var(--font-display); font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: #ff8080; margin-bottom: 6px; }
+        .modal-tournament-name { font-family: var(--font-display); font-size: 15px; font-weight: 700; color: #fff; margin-bottom: 10px; line-height: 1.3; }
+        .modal-tournament-meta { display: flex; gap: 8px; flex-wrap: wrap; font-size: 12px; color: var(--text-secondary); margin-bottom: 12px; align-items: center; }
+        .modal-tournament-meta span { display: inline-flex; align-items: center; gap: 4px; }
+        .modal-tournament-meta .badge-sm { font-family: var(--font-display); font-size: 9px; letter-spacing: 1px; text-transform: uppercase; padding: 3px 8px; border-radius: 3px; font-weight: 700; }
+        .badge-sm.upcoming { background: rgba(59,130,246,.2); color: #60a5fa; }
+        .badge-sm.live { background: rgba(34,197,94,.2); color: #4ade80; }
+        .badge-sm.completed { background: rgba(107,107,107,.25); color: #a3a3a3; }
+        .badge-sm.archived { background: rgba(107,107,107,.25); color: #a3a3a3; }
+        .modal-tournament-link { display: inline-flex; align-items: center; gap: 6px; font-family: var(--font-display); font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: var(--red); font-weight: 700; text-decoration: none; }
+        .modal-tournament-link:hover { color: #ff3b35; }
+
+        .modal-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; padding: 16px; background: var(--bg-secondary); border: 1px solid var(--border); border-radius: var(--radius-md); margin-bottom: 24px; }
         .modal-stat { text-align: center; }
-        .modal-stat-value { font-family: var(--font-display); font-weight: 900; font-size: 22px; color: var(--red); line-height: 1; margin-bottom: 6px; }
-        .modal-stat-label { font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-muted); }
-        .roster-placeholder { background: var(--bg-secondary); border: 1px dashed var(--border-bright); border-radius: var(--radius-md); padding: 24px; text-align: center; font-size: 13px; color: var(--text-secondary); margin-bottom: 24px; line-height: 1.6; }
-        .roster-placeholder-icon { font-size: 28px; margin-bottom: 10px; opacity: 0.5; }
+        .modal-stat-value { font-family: var(--font-display); font-weight: 900; font-size: 20px; color: var(--red); line-height: 1; margin-bottom: 6px; }
+        .modal-stat-label { font-size: 9px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-muted); }
+
+        .roster-list { display: flex; flex-direction: column; gap: 10px; margin-bottom: 24px; }
+
+        .player-card { position: relative; background: linear-gradient(135deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01)); border: 1px solid var(--border); border-radius: 12px; padding: 14px; display: flex; gap: 14px; align-items: center; transition: all 0.25s; overflow: hidden; }
+        .player-card::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: linear-gradient(180deg, var(--red), transparent); opacity: 0; transition: opacity 0.25s; }
+        .player-card:hover { border-color: rgba(225,6,0,0.4); background: linear-gradient(135deg, rgba(225,6,0,0.06), rgba(255,255,255,0.02)); transform: translateX(2px); }
+        .player-card:hover::before { opacity: 1; }
+        .player-card.captain { border-color: rgba(245,158,11,0.35); background: linear-gradient(135deg, rgba(245,158,11,0.08), rgba(255,255,255,0.01)); }
+        .player-card.captain::before { background: linear-gradient(180deg, #f59e0b, transparent); opacity: 1; }
+
+        .player-avatar { flex-shrink: 0; position: relative; width: 54px; height: 54px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-family: var(--font-display); font-weight: 900; font-size: 17px; color: #fff; background: linear-gradient(135deg, #8a0400, #3a0200); border: 2px solid rgba(255,255,255,0.08); letter-spacing: 0.5px; box-shadow: inset 0 1px 0 rgba(255,255,255,0.1); }
+        .player-card.captain .player-avatar { background: linear-gradient(135deg, #f59e0b, #7c2d12); border-color: rgba(245,158,11,0.5); box-shadow: 0 0 20px rgba(245,158,11,0.3), inset 0 1px 0 rgba(255,255,255,0.15); }
+        .player-captain-crown { position: absolute; top: -8px; right: -8px; width: 22px; height: 22px; border-radius: 50%; background: linear-gradient(135deg, #fbbf24, #d97706); display: flex; align-items: center; justify-content: center; font-size: 11px; border: 2px solid var(--bg-card); box-shadow: 0 2px 8px rgba(0,0,0,0.4); }
+
+        .player-content { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+        .player-header { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+        .player-ign { font-family: var(--font-display); font-weight: 700; font-size: 15px; color: #fff; letter-spacing: 0.3px; word-break: break-word; line-height: 1.2; }
+        .player-role-badge { font-family: var(--font-display); font-size: 8px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; padding: 2px 7px; border-radius: 3px; background: rgba(255,255,255,0.08); color: var(--text-secondary); border: 1px solid rgba(255,255,255,0.06); }
+        .player-role-badge.captain { background: rgba(245,158,11,0.2); color: #fbbf24; border-color: rgba(245,158,11,0.35); }
+        .player-realname { font-size: 12.5px; color: var(--text-secondary); line-height: 1.3; }
+        .player-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 2px; }
+        .player-tag { display: inline-flex; align-items: center; gap: 4px; font-size: 10.5px; color: var(--text-muted); padding: 3px 8px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06); border-radius: 4px; line-height: 1.2; white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+        .player-tag.uid { background: rgba(34,211,238,0.08); border-color: rgba(34,211,238,0.2); color: #67e8f9; font-family: var(--font-display); letter-spacing: 0.5px; font-weight: 600; }
+        .player-tag strong { color: var(--text-secondary); font-weight: 600; }
+
+        .player-status { flex-shrink: 0; align-self: flex-start; font-family: var(--font-display); font-size: 9px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; padding: 5px 10px; border-radius: 5px; margin-left: auto; white-space: nowrap; }
+        .player-status.verified { background: rgba(34,197,94,0.15); color: #4ade80; border: 1px solid rgba(34,197,94,0.3); }
+        .player-status.pending { background: rgba(234,179,8,0.15); color: #fbbf24; border: 1px solid rgba(234,179,8,0.3); }
+        .player-status.rejected { background: rgba(239,68,68,0.15); color: #f87171; border: 1px solid rgba(239,68,68,0.3); }
+
+        .no-roster { background: var(--bg-secondary); border: 1px dashed var(--border-bright); border-radius: var(--radius-md); padding: 32px 24px; text-align: center; font-size: 13px; color: var(--text-secondary); line-height: 1.6; margin-bottom: 24px; }
+        .no-roster-icon { font-size: 32px; margin-bottom: 10px; opacity: 0.5; }
+
         .modal-actions { display: flex; gap: 12px; flex-wrap: wrap; }
         .modal-actions .btn { flex: 1; min-width: 0; }
 
@@ -86,16 +143,22 @@
             .section { padding: 40px 0; }
             .page-hero { padding: 70px 20px 60px; }
             .teams-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
-            .team-card { padding: 24px 16px 20px; }
+            .team-card { padding: 24px 14px 18px; }
             .team-logo { width: 64px; height: 64px; font-size: 22px; margin-bottom: 14px; }
-            .team-name { font-size: 14px; }
-            .filter-inner { grid-template-columns: 1fr; }
-            .filter-select { width: 100%; }
+            .team-name { font-size: 13px; }
+            .team-tag { font-size: 9px; padding: 2px 8px; }
+            .team-tournament { font-size: 10px; padding: 4px 8px; }
+            .filter-inner { grid-template-columns: 1fr; gap: 10px; }
             .modal { max-height: 95vh; border-radius: var(--radius-md); }
             .modal-hero { padding: 32px 20px 24px; }
             .modal-logo { width: 80px; height: 80px; font-size: 26px; }
-            .modal-body { padding: 24px 20px; }
+            .modal-body { padding: 20px; }
+            .modal-stats { grid-template-columns: repeat(2, 1fr); }
             .modal-actions { flex-direction: column; }
+            .player-card { padding: 12px; gap: 10px; }
+            .player-avatar { width: 44px; height: 44px; font-size: 14px; border-radius: 10px; }
+            .player-ign { font-size: 13px; }
+            .player-status { font-size: 8px; padding: 3px 7px; }
         }
         @media (max-width: 480px) { .teams-grid { grid-template-columns: 1fr; } }
     </style>
@@ -110,7 +173,7 @@
         <div class="page-hero-content">
             <span class="page-hero-label">The Squads</span>
             <h1 class="page-hero-title">Meet the <span class="accent">Teams</span></h1>
-            <p class="page-hero-desc">Every squad representing BCE Esports across multiple games and tournaments. Click any team to view their profile.</p>
+            <p class="page-hero-desc">Every squad representing BCE Esports across multiple games and tournaments. Search by team, game, or tournament — click any card to view the full roster.</p>
         </div>
     </section>
 
@@ -118,15 +181,13 @@
         <div class="container filter-inner">
             <div class="filter-search">
                 <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
-                <input type="text" id="searchInput" placeholder="Search team name or tag...">
+                <input type="text" id="searchInput" placeholder="Search team, game, or tournament...">
             </div>
             <select class="filter-select" id="gameSelect">
                 <option value="all">All Games</option>
-                <option value="bgmi">BGMI</option>
-                <option value="freefire">Free Fire</option>
-                <option value="valorant">Valorant</option>
-                <option value="codm">COD Mobile</option>
-                <option value="chess">Chess</option>
+            </select>
+            <select class="filter-select" id="tournamentSelect">
+                <option value="all">All Tournaments</option>
             </select>
         </div>
     </div>
@@ -135,6 +196,7 @@
         <div class="container">
             <div class="count-bar">
                 <div class="count-text">Showing <strong id="visibleCount">0</strong> of <strong id="totalCount">0</strong> teams</div>
+                <button class="reset-btn hidden" id="resetFilters">Clear Filters</button>
             </div>
             <div class="teams-grid" id="teamsGrid"></div>
         </div>
@@ -154,17 +216,23 @@
                 </div>
             </div>
             <div class="modal-body">
+                <div class="modal-tournament-card" id="modalTournamentCard" style="display:none;">
+                    <div class="modal-tournament-label">🏆 Registered In</div>
+                    <div class="modal-tournament-name" id="modalTournamentName">—</div>
+                    <div class="modal-tournament-meta" id="modalTournamentMeta"></div>
+                    <a href="#" class="modal-tournament-link" id="modalTournamentLink">View Tournament →</a>
+                </div>
+
                 <div class="modal-stats">
+                    <div class="modal-stat"><div class="modal-stat-value" id="modalStatPlayers">—</div><div class="modal-stat-label">Players</div></div>
                     <div class="modal-stat"><div class="modal-stat-value" id="modalStatMatches">—</div><div class="modal-stat-label">Matches</div></div>
                     <div class="modal-stat"><div class="modal-stat-value" id="modalStatWins">—</div><div class="modal-stat-label">Wins</div></div>
-                    <div class="modal-stat"><div class="modal-stat-value" id="modalStatWinRate">—</div><div class="modal-stat-label">Win Rate</div></div>
+                    <div class="modal-stat"><div class="modal-stat-value" id="modalStatPoints">—</div><div class="modal-stat-label">Points</div></div>
                 </div>
-                <h3 class="modal-section-title">Roster</h3>
-                <div class="roster-placeholder">
-                    <div class="roster-placeholder-icon">👥</div>
-                    <strong>Roster details available through team management.</strong><br>
-                    Full player list will appear here once the team member API is connected.
-                </div>
+
+                <h3 class="modal-section-title"><span>Roster</span><span class="section-count" id="rosterCount">0</span></h3>
+                <div class="roster-list" id="rosterList"></div>
+
                 <div class="modal-actions">
                     <a href="tournaments.html" class="btn btn-primary btn-sm" id="modalTournamentBtn">View Tournaments</a>
                     <button class="btn btn-outline btn-sm" id="modalCloseBtn">Close</button>
@@ -219,19 +287,50 @@
     <script>
     (function () {
         'use strict';
-        const M = window.MAIN;
-        if (!M) { console.error('main.js not loaded'); return; }
-        const { fetchJSON, escapeHTML, safeGradient, initials } = M;
 
-        let teams = [];
-        let activeGame = 'all';
-        let searchTerm = '';
+        const API_URL = "https://script.google.com/macros/s/AKfycbyr1jpPFtXFh2H6n9TV123vz8NOEsoOTBl6NHSLTG662vmvh2M-5VZIRs1Lri3s6QSnnw/exec";
 
-        const grid = document.getElementById('teamsGrid');
-        const visibleCountEl = document.getElementById('visibleCount');
-        const totalCountEl = document.getElementById('totalCount');
-        const searchInput = document.getElementById('searchInput');
-        const gameSelect = document.getElementById('gameSelect');
+        /* ============ HELPERS ============ */
+        function escapeHTML(s) {
+            return String(s == null ? '' : s)
+                .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+        }
+        function initials(name) {
+            const parts = String(name || '').trim().split(/\s+/).filter(Boolean);
+            if (!parts.length) return '?';
+            if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+            return (parts[0][0] + parts[1][0]).toUpperCase();
+        }
+
+        // ✅ Team-specific gradient based on name hash
+        const GRADIENTS = [
+            'linear-gradient(135deg, #e10600, #7a0400)',
+            'linear-gradient(135deg, #ff6b35, #c1121f)',
+            'linear-gradient(135deg, #7209b7, #3a0ca3)',
+            'linear-gradient(135deg, #06d6a0, #0a8754)',
+            'linear-gradient(135deg, #118ab2, #073b4c)',
+            'linear-gradient(135deg, #f72585, #7209b7)',
+            'linear-gradient(135deg, #ffb703, #fb8500)',
+            'linear-gradient(135deg, #06d6a0, #118ab2)',
+            'linear-gradient(135deg, #ef476f, #c1121f)',
+            'linear-gradient(135deg, #264653, #2a9d8f)'
+        ];
+        function hashGradient(name) {
+            let h = 0;
+            const s = String(name || '');
+            for (let i = 0; i < s.length; i++) h = ((h << 5) - h) + s.charCodeAt(i);
+            return GRADIENTS[Math.abs(h) % GRADIENTS.length];
+        }
+
+        async function fetchAction(action, params) {
+            const qs = new URLSearchParams(Object.assign({ action: action }, params || {}));
+            const res = await fetch(API_URL + '?' + qs.toString(), { cache: 'no-store' });
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            const json = await res.json();
+            if (!json || json.success === false) throw new Error((json && json.message) || 'Failed');
+            return json.data;
+        }
 
         function gameSlug(gameId) {
             const g = String(gameId || '').toLowerCase().replace(/\s+/g, '');
@@ -243,58 +342,234 @@
             return g || 'other';
         }
 
-        function mapTeam(row) {
-            const gameId = row.PrimaryGameID || row.GameID || row.Game || '';
-            return {
-                id: row.TeamID || '',
-                name: row.Name || row.TeamName || 'Unnamed Team',
-                tag: row.Tag || row.TeamTag || '',
-                tournamentId: row.TournamentID || '',
-                captainPlayerId: row.CaptainPlayerID || row.CaptainID || '',
-                game: gameSlug(gameId),
-                gameName: gameId || 'Game',
-                gradient: safeGradient(row.LogoGradient || row.Gradient),
-                matches: Number(row.TotalMatches || 0) || 0,
-                wins: Number(row.TotalWins || 0) || 0
-            };
+        function formatShortDate(str) {
+            if (!str) return '';
+            const d = new Date(str);
+            if (isNaN(d.getTime())) return '';
+            return d.toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' });
         }
 
-        async function loadTeams() {
-            grid.innerHTML = '<div class="loading-state"><div class="state-icon">⏳</div><div class="state-title">Loading Teams...</div><div class="state-desc">Fetching live data from server</div></div>';
+        let teams = [];
+        let tournamentMap = {};
+        let gameNameMap = {};
+        let activeGame = 'all';
+        let activeTournament = 'all';
+        let searchTerm = '';
+
+        const grid = document.getElementById('teamsGrid');
+        const visibleCountEl = document.getElementById('visibleCount');
+        const totalCountEl = document.getElementById('totalCount');
+        const searchInput = document.getElementById('searchInput');
+        const gameSelect = document.getElementById('gameSelect');
+        const tournamentSelect = document.getElementById('tournamentSelect');
+        const resetBtn = document.getElementById('resetFilters');
+
+        const modalBackdrop = document.getElementById('modalBackdrop');
+        const modalCloseBtn = document.getElementById('modalClose');
+        const modalCloseBtn2 = document.getElementById('modalCloseBtn');
+
+        async function loadAll() {
+            grid.innerHTML = '<div class="loading-state"><div class="state-icon">⏳</div><div class="state-title">Loading Teams...</div><div class="state-desc">Fetching teams, tournaments &amp; rosters</div></div>';
+
             try {
-                const data = await fetchJSON('getTeams');
-                teams = data.map(mapTeam);
+                console.log('[Teams] Starting fetch...');
+
+                const [teamsData, tournsData, athletesData, gamesData, resultsData] = await Promise.all([
+                    fetchAction('getTeams').catch(function (e) { console.warn('[Teams] teams:', e); return []; }),
+                    fetchAction('getTournaments').catch(function (e) { console.warn('[Teams] tournaments:', e); return []; }),
+                    fetchAction('getAllAthletes').catch(function (e) { console.warn('[Teams] athletes:', e); return []; }),
+                    fetchAction('getGames').catch(function (e) { console.warn('[Teams] games:', e); return []; }),
+                    fetchAction('getMatchResults').catch(function (e) { console.warn('[Teams] results:', e); return []; })
+                ]);
+
+                console.log('[Teams] teams:', (teamsData || []).length,
+                            'tournaments:', (tournsData || []).length,
+                            'athletes:', (athletesData || []).length,
+                            'games:', (gamesData || []).length,
+                            'results:', (resultsData || []).length);
+
+                tournamentMap = {};
+                (tournsData || []).forEach(function (t) {
+                    if (t && t.TournamentID) tournamentMap[t.TournamentID] = t;
+                });
+
+                gameNameMap = {};
+                (gamesData || []).forEach(function (g) {
+                    const id = String(g.GameID || '').trim();
+                    if (id) gameNameMap[id] = g.Name || g.name || id;
+                });
+
+                const athletesByTeam = {};
+                (athletesData || []).forEach(function (a) {
+                    const tid = String(a.TeamID || '');
+                    if (!tid) return;
+                    if (!athletesByTeam[tid]) athletesByTeam[tid] = [];
+                    athletesByTeam[tid].push(a);
+                });
+
+                const statsByTeam = {};
+                (resultsData || []).forEach(function (r) {
+                    const tid = String(r.TeamID || '');
+                    if (!tid) return;
+                    if (!statsByTeam[tid]) statsByTeam[tid] = { matches: 0, wins: 0, kills: 0, points: 0 };
+                    statsByTeam[tid].matches++;
+                    statsByTeam[tid].kills += Number(r.Kills) || 0;
+                    statsByTeam[tid].points += Number(r.TotalPoints) || 0;
+                    if (Number(r.Placement) === 1) statsByTeam[tid].wins++;
+                });
+
+                const teamMap = new Map();
+
+                (teamsData || []).forEach(function (row) {
+                    const id = String(row.TeamID || '').trim();
+                    if (!id) return;
+                    teamMap.set(id, {
+                        id: id,
+                        name: row.Name || row.TeamName || '',
+                        tag: row.Tag || row.TeamTag || '',
+                        tournamentId: String(row.TournamentID || ''),
+                        status: row.Status || 'Active',
+                        roster: []
+                    });
+                });
+
+                Object.keys(athletesByTeam).forEach(function (tid) {
+                    if (!teamMap.has(tid)) {
+                        const sample = athletesByTeam[tid][0] || {};
+                        teamMap.set(tid, {
+                            id: tid,
+                            name: sample.TeamName || '',
+                            tag: sample.TeamTag || '',
+                            tournamentId: String(sample.TournamentID || ''),
+                            status: 'Active',
+                            roster: []
+                        });
+                    }
+                    teamMap.get(tid).roster = athletesByTeam[tid];
+                });
+
+                teams = Array.from(teamMap.values()).map(function (t) {
+                    const tourn = tournamentMap[t.tournamentId] || {};
+                    const gameId = String(tourn.GameID || '').trim();
+
+                    const roster = (t.roster || []).slice().sort(function (a, b) {
+                        if (a.IsCaptain && !b.IsCaptain) return -1;
+                        if (!a.IsCaptain && b.IsCaptain) return 1;
+                        return (Number(a.Slot) || 999) - (Number(b.Slot) || 999);
+                    });
+
+                    return {
+                        id: t.id,
+                        name: t.name || 'Unnamed Team',
+                        tag: t.tag || '',
+                        tournamentId: t.tournamentId,
+                        tournamentName: tourn.Name || '',
+                        tournamentStatus: String(tourn.Status || '').toLowerCase(),
+                        tournamentStartAt: tourn.TournamentStartAt || '',
+                        tournamentEndAt: tourn.TournamentEndAt || '',
+                        tournamentScope: String(tourn.Scope || ''),
+                        gameId: gameId,
+                        gameName: gameNameMap[gameId] || gameId || 'Game',
+                        game: gameSlug(gameId),
+                        status: t.status || 'Active',
+                        roster: roster,
+                        rosterCount: roster.length,
+                        stats: statsByTeam[t.id] || { matches: 0, wins: 0, kills: 0, points: 0 }
+                    };
+                });
+
+                teams.sort(function (a, b) { return a.name.localeCompare(b.name); });
+
+                console.log('[Teams] Final teams:', teams.length);
+
+                populateFilters();
                 render();
             } catch (err) {
-                console.error('Teams load error:', err);
+                console.error('[Teams] Fatal:', err);
                 grid.innerHTML = '<div class="error-state"><div class="state-icon">⚠️</div><div class="state-title">Unable to Load Teams</div><div class="state-desc">' + escapeHTML(err.message || 'Network error') + '. Please try again.</div><button class="btn btn-primary btn-sm" id="retryBtn" style="margin-top:16px;">Retry</button></div>';
                 const rb = document.getElementById('retryBtn');
-                if (rb) rb.addEventListener('click', loadTeams);
+                if (rb) rb.addEventListener('click', loadAll);
                 visibleCountEl.textContent = '0';
                 totalCountEl.textContent = '0';
             }
         }
 
+        function populateFilters() {
+            const activeGameIds = new Set();
+            teams.forEach(function (t) { if (t.gameId) activeGameIds.add(t.gameId); });
+
+            gameSelect.innerHTML = '<option value="all">All Games</option>';
+            Array.from(activeGameIds).sort().forEach(function (gid) {
+                const opt = document.createElement('option');
+                opt.value = gid;
+                opt.textContent = gameNameMap[gid] || gid;
+                gameSelect.appendChild(opt);
+            });
+
+            const activeTournIds = new Set();
+            teams.forEach(function (t) { if (t.tournamentId) activeTournIds.add(t.tournamentId); });
+
+            const tournOptions = Array.from(activeTournIds)
+                .map(function (tid) { return { id: tid, name: (tournamentMap[tid] && tournamentMap[tid].Name) || tid }; })
+                .sort(function (a, b) { return a.name.localeCompare(b.name); });
+
+            tournamentSelect.innerHTML = '<option value="all">All Tournaments</option>';
+            tournOptions.forEach(function (t) {
+                const opt = document.createElement('option');
+                opt.value = t.id;
+                opt.textContent = t.name;
+                tournamentSelect.appendChild(opt);
+            });
+        }
+
         function buildCard(t) {
-            const playerCount = t.captainPlayerId ? '4+' : '—';
-            return '<div class="team-card" data-id="' + escapeHTML(t.id) + '" style="--team-gradient: ' + t.gradient + ';">' +
+            const grad = hashGradient(t.name); // ✅ team-specific gradient
+            const rosterLabel = t.rosterCount > 0
+                ? '<strong>' + t.rosterCount + '</strong> Player' + (t.rosterCount !== 1 ? 's' : '')
+                : 'No verified players';
+            const tournHtml = t.tournamentName
+                ? '<div class="team-tournament">🏆 ' + escapeHTML(t.tournamentName) + '</div>'
+                : '';
+
+            return '<div class="team-card" data-id="' + escapeHTML(t.id) + '" style="--team-gradient: ' + grad + ';">' +
                 '<div class="team-logo">' + escapeHTML(initials(t.name)) + '</div>' +
                 '<div class="team-name">' + escapeHTML(t.name) + '</div>' +
-                '<span class="team-tag">' + escapeHTML(t.tag) + '</span>' +
-                '<div class="team-meta-row"><span><strong>' + escapeHTML(playerCount) + '</strong> Players</span><span>' + escapeHTML(t.gameName) + '</span></div>' +
+                (t.tag ? '<span class="team-tag">' + escapeHTML(t.tag) + '</span>' : '<span class="team-tag">—</span>') +
+                tournHtml +
+                '<div class="team-meta-row">' +
+                    '<span>' + rosterLabel + '</span>' +
+                    '<span>' + escapeHTML(t.gameName) + '</span>' +
+                '</div>' +
             '</div>';
         }
 
         function render() {
+            const term = searchTerm.toLowerCase().trim();
+
             const filtered = teams.filter(function (t) {
-                const matchGame = activeGame === 'all' || t.game === activeGame;
-                const term = searchTerm.toLowerCase();
-                const matchSearch = term === '' || t.name.toLowerCase().includes(term) || t.tag.toLowerCase().includes(term);
-                return matchGame && matchSearch;
+                const matchGame = activeGame === 'all' || t.gameId === activeGame;
+                const matchTourn = activeTournament === 'all' || t.tournamentId === activeTournament;
+
+                let matchSearch = true;
+                if (term !== '') {
+                    matchSearch =
+                        (t.name && t.name.toLowerCase().indexOf(term) !== -1) ||
+                        (t.tag && t.tag.toLowerCase().indexOf(term) !== -1) ||
+                        (t.gameName && t.gameName.toLowerCase().indexOf(term) !== -1) ||
+                        (t.tournamentName && t.tournamentName.toLowerCase().indexOf(term) !== -1);
+                }
+
+                return matchGame && matchTourn && matchSearch;
             });
+
             if (!filtered.length) {
                 const hasAny = teams.length > 0;
-                grid.innerHTML = '<div class="empty-state"><div class="state-icon">🔍</div><div class="state-title">' + (hasAny ? 'No teams match your filters' : 'No teams yet') + '</div><div class="state-desc">' + (hasAny ? 'Try changing your filters or search term.' : 'Register a team for an upcoming tournament to see it listed here.') + '</div>' + (hasAny ? '<button class="btn btn-primary btn-sm" id="clearBtn" style="margin-top:16px;">Clear Filters</button>' : '') + '</div>';
+                grid.innerHTML = '<div class="empty-state">' +
+                    '<div class="state-icon">🔍</div>' +
+                    '<div class="state-title">' + (hasAny ? 'No teams match your search' : 'No teams yet') + '</div>' +
+                    '<div class="state-desc">' + (hasAny ? 'Try searching by team name, tag, game, or tournament.' : 'Register a team for an upcoming tournament to see it listed here.') + '</div>' +
+                    (hasAny ? '<button class="btn btn-primary btn-sm" id="clearBtn" style="margin-top:16px;">Clear Filters</button>' : '') +
+                '</div>';
                 if (hasAny) {
                     const cb = document.getElementById('clearBtn');
                     if (cb) cb.addEventListener('click', clearFilters);
@@ -305,33 +580,128 @@
                     card.addEventListener('click', function () { openModal(card.dataset.id); });
                 });
             }
+
             visibleCountEl.textContent = filtered.length;
             totalCountEl.textContent = teams.length;
+
+            const hasFilters = activeGame !== 'all' || activeTournament !== 'all' || searchTerm !== '';
+            resetBtn.classList.toggle('hidden', !hasFilters);
         }
 
         function clearFilters() {
-            activeGame = 'all'; searchTerm = '';
-            searchInput.value = ''; gameSelect.value = 'all';
+            activeGame = 'all';
+            activeTournament = 'all';
+            searchTerm = '';
+            searchInput.value = '';
+            gameSelect.value = 'all';
+            tournamentSelect.value = 'all';
             render();
         }
-
-        const modalBackdrop = document.getElementById('modalBackdrop');
-        const modalCloseBtn = document.getElementById('modalClose');
-        const modalCloseBtn2 = document.getElementById('modalCloseBtn');
 
         function openModal(teamId) {
             const team = teams.find(function (t) { return t.id === teamId; });
             if (!team) return;
-            document.getElementById('modalHero').style.setProperty('--team-gradient', team.gradient);
-            document.getElementById('modalLogo').textContent = initials(team.name);
-            document.getElementById('modalLogo').style.background = team.gradient;
+
+            const grad = hashGradient(team.name);
+
+            const hero = document.getElementById('modalHero');
+            hero.style.setProperty('--team-gradient', grad);
+
+            const logo = document.getElementById('modalLogo');
+            logo.textContent = initials(team.name);
+            logo.style.background = grad;
+
             document.getElementById('modalTeamName').textContent = team.name;
             document.getElementById('modalTeamTag').textContent = team.tag || '—';
             document.getElementById('modalGameBadge').textContent = team.gameName;
-            document.getElementById('modalStatMatches').textContent = team.matches;
-            document.getElementById('modalStatWins').textContent = team.wins;
-            const rate = team.matches > 0 ? Math.round((team.wins / team.matches) * 100) : 0;
-            document.getElementById('modalStatWinRate').textContent = rate + '%';
+
+            const tournCard = document.getElementById('modalTournamentCard');
+            if (team.tournamentId && team.tournamentName) {
+                tournCard.style.display = 'block';
+                document.getElementById('modalTournamentName').textContent = team.tournamentName;
+
+                const meta = [];
+                if (team.tournamentStatus) {
+                    const st = team.tournamentStatus;
+                    meta.push('<span class="badge-sm ' + st + '">' + st.toUpperCase() + '</span>');
+                }
+                if (team.tournamentStartAt) {
+                    meta.push('<span>📅 ' + formatShortDate(team.tournamentStartAt) + (team.tournamentEndAt ? ' – ' + formatShortDate(team.tournamentEndAt) : '') + '</span>');
+                }
+                if (team.tournamentScope) {
+                    const scopeLabel = /intra/i.test(team.tournamentScope) ? '🎓 Intra College' : '🌐 Public';
+                    meta.push('<span>' + scopeLabel + '</span>');
+                }
+                document.getElementById('modalTournamentMeta').innerHTML = meta.join('');
+
+                const link = document.getElementById('modalTournamentLink');
+                link.href = 'tournament.html?tid=' + encodeURIComponent(team.tournamentId);
+            } else {
+                tournCard.style.display = 'none';
+            }
+
+            document.getElementById('modalStatPlayers').textContent = team.rosterCount;
+            document.getElementById('modalStatMatches').textContent = team.stats.matches;
+            document.getElementById('modalStatWins').textContent = team.stats.wins;
+            document.getElementById('modalStatPoints').textContent = team.stats.points;
+
+            const rosterCount = document.getElementById('rosterCount');
+            const rosterList = document.getElementById('rosterList');
+            rosterCount.textContent = team.rosterCount;
+
+            if (team.rosterCount === 0) {
+                rosterList.innerHTML = '<div class="no-roster">' +
+                    '<div class="no-roster-icon">👥</div>' +
+                    '<strong>No verified players yet</strong><br>' +
+                    'Player roster will appear once team members upload their verification details.' +
+                '</div>';
+            } else {
+                rosterList.innerHTML = team.roster.map(function (p) {
+                    const ign = p.IGN || 'Unknown';
+                    const realName = p.RealName || '';
+                    const avatar = initials(ign);
+                    const captainClass = p.IsCaptain ? ' captain' : '';
+                    const crownBadge = p.IsCaptain ? '<div class="player-captain-crown">👑</div>' : '';
+                    const roleText = p.IsCaptain ? 'Captain' : ('Slot ' + (p.Slot || '?'));
+                    const roleClass = p.IsCaptain ? ' captain' : '';
+                    const uid = p.UID || p.RollNumber || '';
+
+                    const tags = [];
+                    if (uid) {
+                        tags.push('<span class="player-tag uid">🎮 ' + escapeHTML(uid) + '</span>');
+                    }
+                    if (p.Branch || p.Year) {
+                        const branchYear = [];
+                        if (p.Branch) branchYear.push(escapeHTML(p.Branch));
+                        if (p.Year) branchYear.push(escapeHTML(p.Year) + ' Yr');
+                        tags.push('<span class="player-tag">📚 ' + branchYear.join(' · ') + '</span>');
+                    }
+                    if (p.College) {
+                        tags.push('<span class="player-tag">🏫 ' + escapeHTML(p.College) + '</span>');
+                    }
+
+                    const statusVal = String(p.Status || 'pending').toLowerCase();
+                    const statusClass = ['verified', 'pending', 'rejected'].indexOf(statusVal) !== -1 ? statusVal : 'pending';
+                    const statusLabel = statusClass === 'verified' ? '✓ Verified' : (statusClass === 'rejected' ? '✕ Rejected' : '⏳ Pending');
+
+                    return '<div class="player-card' + captainClass + '">' +
+                        '<div class="player-avatar">' +
+                            escapeHTML(avatar) +
+                            crownBadge +
+                        '</div>' +
+                        '<div class="player-content">' +
+                            '<div class="player-header">' +
+                                '<span class="player-ign">' + escapeHTML(ign) + '</span>' +
+                                '<span class="player-role-badge' + roleClass + '">' + escapeHTML(roleText) + '</span>' +
+                            '</div>' +
+                            (realName ? '<div class="player-realname">' + escapeHTML(realName) + '</div>' : '') +
+                            (tags.length ? '<div class="player-tags">' + tags.join('') + '</div>' : '') +
+                        '</div>' +
+                        '<span class="player-status ' + statusClass + '">' + statusLabel + '</span>' +
+                    '</div>';
+                }).join('');
+            }
+
             const tournBtn = document.getElementById('modalTournamentBtn');
             if (team.tournamentId) {
                 tournBtn.href = 'tournament.html?tid=' + encodeURIComponent(team.tournamentId);
@@ -340,6 +710,7 @@
                 tournBtn.href = 'tournaments.html';
                 tournBtn.textContent = 'View Tournaments';
             }
+
             modalBackdrop.classList.add('show');
             document.body.classList.add('modal-open');
         }
@@ -356,8 +727,14 @@
 
         searchInput.addEventListener('input', function (e) { searchTerm = e.target.value; render(); });
         gameSelect.addEventListener('change', function (e) { activeGame = e.target.value; render(); });
+        tournamentSelect.addEventListener('change', function (e) { activeTournament = e.target.value; render(); });
+        resetBtn.addEventListener('click', clearFilters);
 
-        document.addEventListener('DOMContentLoaded', loadTeams);
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', loadAll);
+        } else {
+            loadAll();
+        }
     })();
     </script>
 </body>
