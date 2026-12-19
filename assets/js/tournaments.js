@@ -1,6 +1,7 @@
 /**
  * BCE ESPORTS — TOURNAMENTS LIST PAGE
  * Fixed: direct fetch (no MAIN dependency), banner images, dynamic games dropdown
+ * FIX: IsPublished empty string ab bhi show hoga
  */
 (function () {
   'use strict';
@@ -19,7 +20,6 @@
   }
 
   async function fetchAction(action) {
-    // Direct fetch — same pattern jo purane working version mein tha
     const res = await fetch(API_URL + '?action=' + encodeURIComponent(action), {
       cache: 'no-store'
     });
@@ -185,11 +185,14 @@
       const json = await fetchAction('getTournaments');
       const rows = Array.isArray(json.data) ? json.data : [];
 
-      // Filter published only
+      // ✅ FIX: IsPublished empty/undefined/true/TRUE sab include hoga
+      // Sirf explicit FALSE / 0 / "false" hide hoga
       const published = rows.filter(function (r) {
-        return r.IsPublished === undefined ||
-               r.IsPublished === true ||
-               String(r.IsPublished).toUpperCase() === 'TRUE';
+        const v = r.IsPublished;
+        if (v === undefined || v === null || v === '') return true;
+        if (v === true || v === 1) return true;
+        const s = String(v).trim().toUpperCase();
+        return s === 'TRUE' || s === 'YES' || s === '1' || s === 'Y';
       });
 
       tournaments = published.map(mapTournament);
@@ -352,6 +355,5 @@
   if (resetBtn) resetBtn.addEventListener('click', clearFilters);
 
   /* ============ INIT ============ */
-  // Dono parallel mein load — games pehle taaki names map ho jayein
   Promise.all([loadGames(), loadTournaments()]);
 })();
