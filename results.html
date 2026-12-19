@@ -138,7 +138,6 @@
         .filter-toggle:hover { border-color: var(--red); color: #fff; }
         .filter-toggle.active { background: var(--red); border-color: var(--red); color: #fff; box-shadow: 0 0 12px var(--red-glow); }
 
-        /* ============ DOWNLOAD BUTTONS ============ */
         .toolbar { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-bottom: 20px; justify-content: flex-end; }
         .download-btn { font-family: var(--font-display); font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; padding: 10px 18px; border-radius: 6px; border: 1px solid var(--border-bright); background: var(--bg-card); color: #fff; cursor: pointer; transition: all var(--transition); display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
         .download-btn:hover { border-color: var(--red); background: rgba(225,6,0,0.08); box-shadow: 0 0 16px rgba(225,6,0,0.2); transform: translateY(-1px); }
@@ -153,7 +152,6 @@
         .dl-status.error { display: inline-block; background: rgba(239,68,68,0.12); color: #f87171; border: 1px solid rgba(239,68,68,0.4); }
         .dl-status.working { display: inline-block; background: rgba(251,191,36,0.12); color: #fbbf24; border: 1px solid rgba(251,191,36,0.4); }
 
-        /* Hide during PNG export */
         .capturing .toolbar, .capturing .view-tabs, .capturing .stage-tabs, .capturing .results-count { display: none !important; }
 
         @media (max-width: 768px) {
@@ -220,9 +218,7 @@
                 <button class="view-tab" data-view="standings"><span class="tab-icon">🏆</span> Final Standings</button>
             </div>
 
-            <!-- Match Results View -->
             <div id="matchesView">
-                <!-- Download toolbar -->
                 <div class="toolbar" id="matchesToolbar">
                     <span class="dl-status" id="matchesDlStatus"></span>
                     <button class="download-btn" id="dlMatchesCSV" title="Download all match results as CSV">
@@ -243,9 +239,7 @@
                 <div class="results-list" id="resultsList"></div>
             </div>
 
-            <!-- Final Standings View -->
             <div id="standingsView" style="display:none;">
-                <!-- Download toolbar -->
                 <div class="toolbar" id="standingsToolbar">
                     <span class="dl-status" id="standingsDlStatus"></span>
                     <button class="download-btn" id="dlStandingsCSV" title="Download final standings as CSV">
@@ -334,7 +328,6 @@
         const standingsContent = document.getElementById('standingsContent');
         const viewTabs = document.getElementById('viewTabs');
 
-        // ==================== HELPERS ====================
         function hasResults(m) {
             if (!m) return false;
             if (m.HasResults === true) return true;
@@ -405,7 +398,6 @@
             }, 3500);
         }
 
-        // ==================== CSV EXPORT ====================
         function csvEscape(v) {
             const s = String(v === undefined || v === null ? '' : v);
             if (/[",\n\r]/.test(s)) return '"' + s.replace(/"/g, '""') + '"';
@@ -424,7 +416,6 @@
         }
 
         function downloadCSV(filename, rows) {
-            // BOM so Excel opens with correct UTF-8 (handles ₹, emojis, etc.)
             const csv = '\uFEFF' + rows.map(function (r) { return r.map(csvEscape).join(','); }).join('\r\n');
             downloadBlob(filename, new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
         }
@@ -441,7 +432,6 @@
             }
 
             const rows = [];
-            // Metadata header
             rows.push(['BCE Esports — Match Results']);
             rows.push(['Tournament', activeTournament ? activeTournament.Name : '']);
             rows.push(['Game', activeTournament ? activeTournament.GameID : '']);
@@ -450,7 +440,6 @@
             rows.push(['Exported', new Date().toLocaleString('en-IN')]);
             rows.push([]);
 
-            // Column headers
             rows.push(['Match #', 'Stage/Round', 'Map', 'Date', 'Rank', 'Team', 'Tag', 'Kills', 'Place Pts', 'Kill Pts', 'Total Pts']);
 
             filtered.forEach(function (m) {
@@ -468,7 +457,6 @@
                     return;
                 }
 
-                // Sort by points desc — consistent with on-page view
                 teams.sort(function (a, b) {
                     const ta = Number(a.TotalPoints) || 0;
                     const tb = Number(b.TotalPoints) || 0;
@@ -540,7 +528,6 @@
             showDlStatus('standingsDlStatus', 'success', '✓ CSV downloaded');
         }
 
-        // ==================== PNG EXPORT ====================
         async function exportMatchesPNG(btn) {
             if (typeof html2canvas !== 'function') {
                 showDlStatus('matchesDlStatus', 'error', 'Image library not loaded');
@@ -558,7 +545,6 @@
             showDlStatus('matchesDlStatus', 'working', 'Building image...');
 
             try {
-                // Build a dedicated wrapper for clean export
                 const wrapper = buildExportWrapper(
                     (activeTournament ? activeTournament.Name : 'Tournament') + ' — Match Results',
                     'Export: ' + (activeStage === 'all' ? 'All Stages' : activeStage) + ' · ' + filtered.length + ' matches',
@@ -642,7 +628,6 @@
             }
         }
 
-        // Wrapper with BCE branding for PNG export
         function buildExportWrapper(title, subtitle, innerHTML) {
             const wrap = document.createElement('div');
             wrap.style.cssText = 'position:fixed;left:-99999px;top:0;width:900px;padding:32px;background:#0a0a0a;font-family:"Rajdhani",Arial,sans-serif;color:#fff;';
@@ -666,13 +651,17 @@
             return wrap;
         }
 
-        // ==================== LOAD TOURNAMENTS ====================
+        // ==================== LOAD TOURNAMENTS (FIXED) ====================
         async function loadTournaments() {
             try {
                 const all = await fetchJSON('getTournaments');
+                // ✅ FIX: IsPublished empty/null/undefined/true/TRUE sab include hoga
                 tournaments = (Array.isArray(all) ? all : []).filter(function (t) {
                     const pub = t.IsPublished;
-                    return pub === undefined || pub === true || String(pub).toUpperCase() === 'TRUE';
+                    if (pub === undefined || pub === null || pub === '') return true;
+                    if (pub === true || pub === 1) return true;
+                    const s = String(pub).trim().toUpperCase();
+                    return s === 'TRUE' || s === 'YES' || s === '1' || s === 'Y';
                 });
                 if (!tournaments.length) {
                     selectEl.innerHTML = '<option value="">No tournaments</option>';
@@ -716,7 +705,6 @@
             }
         }
 
-        // ==================== MATCH RESULTS VIEW ====================
         async function loadMatchesAndResults(tid) {
             resultsList.innerHTML = '<div class="loading-state"><div class="state-icon">⏳</div><div class="state-title">Loading Results...</div></div>';
             stageTabs.style.display = 'none';
@@ -904,7 +892,6 @@
             render();
         }
 
-        // ==================== FINAL STANDINGS VIEW ====================
         async function loadFinalStandings(tid) {
             standingsContent.innerHTML = '<div class="loading-state"><div class="state-icon">⏳</div><div class="state-title">Loading Final Standings...</div></div>';
             try {
@@ -988,7 +975,6 @@
             '</div>';
         }
 
-        // ==================== SHARED STATES ====================
         function showEmpty(title, desc) {
             stageTabs.style.display = 'none';
             resultsCount.style.display = 'none';
@@ -1003,7 +989,6 @@
             if (b) b.addEventListener('click', loadTournaments);
         }
 
-        // ==================== VIEW TAB SWITCHING ====================
         function switchView(view) {
             activeView = view;
             viewTabs.querySelectorAll('.view-tab').forEach(function (btn) {
@@ -1024,13 +1009,11 @@
             btn.addEventListener('click', function () { switchView(btn.dataset.view); });
         });
 
-        // ==================== DOWNLOAD HANDLERS ====================
         document.getElementById('dlMatchesCSV').addEventListener('click', exportMatchesCSV);
         document.getElementById('dlMatchesPNG').addEventListener('click', function () { exportMatchesPNG(this); });
         document.getElementById('dlStandingsCSV').addEventListener('click', exportStandingsCSV);
         document.getElementById('dlStandingsPNG').addEventListener('click', function () { exportStandingsPNG(this); });
 
-        // ==================== WIRE UP ====================
         filterToggle.addEventListener('click', toggleFilterMode);
         selectEl.addEventListener('change', function (e) {
             if (e.target.value) {
